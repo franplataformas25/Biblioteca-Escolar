@@ -1040,15 +1040,11 @@ boot();
       document.body.appendChild(btn);
     }
 
-    const telaLogin = document.getElementById('login');
-    const estaNaTelaLogin = !telaLogin || telaLogin.hidden || telaLogin.style.display === 'none';
-    const temMenuAberto = document.querySelector('aside, nav, .sb, #app:not([hidden])');
-    const loginVisivel = telaLogin && !telaLogin.hidden && telaLogin.offsetParent !== null;
-
-    btn.style.display = loginVisivel ? 'none' : 'block';
+    const menuLateralVisivel = Array.from(document.querySelectorAll('button')).some(b => b.textContent.trim() === 'Sair' && b.offsetParent !== null);
+    btn.style.display = menuLateralVisivel ? 'block' : 'none';
   }
 
-  setInterval(gerenciarBotaoSenha, 400);
+  setInterval(gerenciarBotaoSenha, 300);
 })();
 </script>
 
