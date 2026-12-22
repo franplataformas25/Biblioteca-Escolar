@@ -1,4 +1,29 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="theme-color" content="#1e3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Biblioteca">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231e3a8a'/%3E%3Cpath fill='%23ffffff' d='M144 128h192c26.5 0 48 21.5 48 48v192c0 8.8-7.2 16-16 16H160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm16 192v32h192v-32H160zm32-128v64h128v-64H192z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231e3a8a'/%3E%3Cpath fill='%23ffffff' d='M144 128h192c26.5 0 48 21.5 48 48v192c0 8.8-7.2 16-16 16H160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm16 192v32h192v-32H160zm32-128v64h128v-64H192z'/%3E%3C/svg%3E">
+<script>
+(function() {
+  const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231e3a8a'/%3E%3Cpath fill='%23ffffff' d='M144 128h192c26.5 0 48 21.5 48 48v192c0 8.8-7.2 16-16 16H160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm16 192v32h192v-32H160zm32-128v64h128v-64H192z'/%3E%3C/svg%3E";
+  const manifest = {
+    name: "Biblioteca Escolar",
+    short_name: "Biblioteca",
+    start_url: location.href,
+    display: "standalone",
+    background_color: "#2b7de9",
+    theme_color: "#1e3a8a",
+    icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+  };
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(link);
+})();
+</script>
+</head><body>
 <title>Biblioteca Escolar</title>
 <meta name="claude:search" content="Aplicativo de gestão de biblioteca escolar: cadastro de turmas, alunos e funcionários, acervo de obras com exemplares, empréstimos e devoluções confirmados por senha, opinião do aluno na devolução, atividades, coleções, ranking de obras, relatórios exportáveis em Excel e PDF e anexos de arquivos. Visual em tons de azul.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
