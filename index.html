@@ -1053,5 +1053,56 @@ boot();
   setInterval(gerenciarBotaoSenha, 300);
 })();
 </script>
+... (final do código do botão Alterar minha senha) ...
+  setInterval(gerenciarBotaoSenha, 300);
+})();
+</script>
+
+<script>
+(function() {
+  const jaInstalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (jaInstalado) return;
+
+  let eventoInstalacao = null;
+  const ehIphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  const btn = document.createElement('button');
+  btn.id = 'btnInstalarPwaApp';
+  btn.type = 'button';
+  btn.innerHTML = '📲 Instalar App';
+  btn.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9998;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,0.25);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.25);display:none;';
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    eventoInstalacao = e;
+    btn.style.display = 'block';
+  });
+
+  if (ehIphone) {
+    btn.style.display = 'block';
+  }
+
+  btn.onclick = async function() {
+    if (eventoInstalacao) {
+      eventoInstalacao.prompt();
+      const { outcome } = await eventoInstalacao.userChoice;
+      if (outcome === 'accepted') {
+        btn.style.display = 'none';
+      }
+      eventoInstalacao = null;
+    } else if (ehIphone) {
+      alert('Para instalar no iPhone/iPad:\n\n1. Toque no ícone de Compartilhar (quadradinho com seta para cima na barra inferior).\n2. Role para baixo e toque em "Adicionar à Tela de Início".');
+    } else {
+      alert('Para instalar este aplicativo:\n\nToque nos três pontinhos (⋮) do navegador e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".');
+    }
+  };
+
+  window.addEventListener('appinstalled', function() {
+    btn.style.display = 'none';
+  });
+
+  document.body.appendChild(btn);
+})();
+</script>
 
 </body></html>
