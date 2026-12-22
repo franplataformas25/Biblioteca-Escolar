@@ -1176,5 +1176,38 @@ navigator.serviceWorker?.register('sw.js');
 
 })();
 </script>
+<script>
+(function() {
+  function ocultarExportacaoNoBalcao() {
+    const textoTela = document.body ? document.body.innerText : '';
+    const ehModoBalcao = /modo\s*balc[ãa]o/i.test(textoTela);
+
+    const botoes = document.querySelectorAll('button, a, label');
+    botoes.forEach(function(el) {
+      const txt = (el.textContent || '').trim().toLowerCase();
+      const ehBotaoArquivo =
+        txt.includes('excel') ||
+        txt.includes('pdf') ||
+        txt.includes('csv') ||
+        txt.includes('exportar') ||
+        txt.includes('importar');
+
+      if (ehBotaoArquivo) {
+        if (ehModoBalcao) {
+          if (el.style.display !== 'none') {
+            el.dataset.ocultoBalcao = '1';
+            el.style.setProperty('display', 'none', 'important');
+          }
+        } else if (el.dataset.ocultoBalcao === '1') {
+          delete el.dataset.ocultoBalcao;
+          el.style.removeProperty('display');
+        }
+      }
+    });
+  }
+
+  setInterval(ocultarExportacaoNoBalcao, 400);
+})();
+</script>
 
 </body></html>
