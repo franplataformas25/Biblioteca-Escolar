@@ -996,5 +996,56 @@ document.addEventListener('keydown',e=>{
 });
 boot();
 </script>
+<script>
+(function() {
+  function iniciarTrocaSenha() {
+    if (document.getElementById('btnTrocarSenhaApp')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'btnTrocarSenhaApp';
+    btn.type = 'button';
+    btn.innerHTML = '🔑 Alterar minha senha';
+    btn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9998;background:#1e3a8a;color:#fff;border:1px solid rgba(255,255,255,0.25);padding:7px 12px;border-radius:8px;font-size:12px;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);';
+
+    btn.onclick = async function() {
+      const nova = prompt('Digite sua nova senha pessoal (mínimo de 6 caracteres):');
+      if (!nova) return;
+      if (nova.length < 6) {
+        alert('A senha precisa ter pelo menos 6 caracteres.');
+        return;
+      }
+      const confirma = prompt('Digite novamente a nova senha para confirmar:');
+      if (nova !== confirma) {
+        alert('As senhas não coincidem. Tente novamente.');
+        return;
+      }
+
+      try {
+        const cliente = window.sb || window.supabaseClient || (window.supabase && window.supabase.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null);
+        if (!cliente) {
+          alert('Erro ao conectar com o servidor de autenticação.');
+          return;
+        }
+        const { error } = await cliente.auth.updateUser({ password: nova });
+        if (error) {
+          alert('Não foi possível alterar a senha: ' + error.message);
+        } else {
+          alert('Senha alterada com sucesso! Use a nova senha no próximo acesso.');
+        }
+      } catch (e) {
+        alert('Erro inesperado ao atualizar senha.');
+      }
+    };
+
+    document.body.appendChild(btn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarTrocaSenha);
+  } else {
+    iniciarTrocaSenha();
+  }
+})();
+</script>
 
 </body></html>
