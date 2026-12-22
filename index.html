@@ -1,0 +1,1000 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Biblioteca Escolar</title>
+<meta name="claude:search" content="Aplicativo de gestão de biblioteca escolar: cadastro de turmas, alunos e funcionários, acervo de obras com exemplares, empréstimos e devoluções confirmados por senha, opinião do aluno na devolução, atividades, coleções, ranking de obras, relatórios exportáveis em Excel e PDF e anexos de arquivos. Visual em tons de azul.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Layout: barra lateral azul-marinho fixa + área de trabalho clara; cartões brancos com bordas finas azuladas */
+:root{--bg:#EDF2F9;--card:#FFFFFF;--ink:#0B1F3A;--text:#16273F;--muted:#586C88;--line:#D6E1EF;--navy:#5BA3ED;--navy2:#3F8DDD;--blue:#1D5FA9;--blue2:#2D7AC8;--onblue:#FFFFFF;--sky:#DDEAF8;--mist:#F4F8FC;--ok:#168A52;--warn:#B98A00;--bad:#C93636;--res:#2D7AC8;--man:#DA6A1C;--onnavy:#06142A;--shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.07);--fd:'Newsreader',Georgia,serif;--fb:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1424;--card:#112038;--ink:#E8F0FB;--text:#DCE6F5;--muted:#93A6C2;--line:#223A5E;--navy:#5BA3ED;--navy2:#3F8DDD;--blue:#5CA3EE;--blue2:#7DB8F4;--onblue:#06142A;--sky:#16304F;--mist:#0E1C31;--ok:#3DC585;--warn:#E5B93A;--bad:#F06A6A;--res:#6FB0F2;--man:#F0883A;--onnavy:#06142A;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1424;--card:#112038;--ink:#E8F0FB;--text:#DCE6F5;--muted:#93A6C2;--line:#223A5E;--navy:#5BA3ED;--navy2:#3F8DDD;--blue:#5CA3EE;--blue2:#7DB8F4;--onblue:#06142A;--sky:#16304F;--mist:#0E1C31;--ok:#3DC585;--warn:#E5B93A;--bad:#F06A6A;--res:#6FB0F2;--man:#F0883A;--onnavy:#06142A;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14.5px/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:600;color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.15}h2{font-size:21px}h3{font-size:17px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+#app{display:flex;min-height:100vh}
+#side{width:236px;flex:none;background:var(--navy);color:var(--onnavy);position:sticky;top:0;align-self:flex-start;height:100vh;display:flex;flex-direction:column;padding:20px 12px;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.brand .lg{width:36px;height:36px;border-radius:9px;background:var(--onnavy);display:grid;place-items:center;color:var(--navy);flex:none}
+.brand b{font-family:var(--fd);font-size:19px;font-weight:600;color:var(--onnavy);line-height:1.1;display:block}
+.brand small{font-size:11.5px;color:var(--onnavy);opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav button{display:flex;align-items:center;gap:11px;background:none;border:0;color:var(--onnavy);padding:9px 11px;border-radius:9px;cursor:pointer;text-align:left;font-weight:500;width:100%}
+#nav button:hover{background:rgba(255,255,255,.3)}
+#nav button.on{background:rgba(255,255,255,.6);color:var(--onnavy);font-weight:700}
+#nav svg,.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navsep{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--onnavy);opacity:.7;padding:14px 11px 4px}
+#who{margin-top:auto;padding:12px 8px 0;font-size:12.5px;color:var(--onnavy);border-top:1px solid rgba(6,20,42,.2)}
+#who b{color:var(--onnavy);display:block;font-size:13.5px}
+#wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 24px;min-height:56px}
+#top .t{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sv{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+#sv i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+#sv.pend i{background:var(--warn)}#sv.err i{background:var(--bad)}
+#main{padding:26px 24px 60px;max-width:1280px;width:100%;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.head p{color:var(--muted);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap}
+.btn:hover{border-color:var(--blue2);background:var(--mist)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn.danger{color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card>h3,.card>.ch{margin-bottom:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--fd);font-size:28px;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12.5px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th{background:var(--mist);text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line);font-weight:600}
+.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.t tbody tr.lk{cursor:pointer}.t tbody tr.lk:hover td{background:var(--mist)}
+.tr{text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--mist);border:1px solid var(--line);white-space:nowrap}
+.pill:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted))}
+.pill.ok{--c:var(--ok)}.pill.warn{--c:#E8B800}.pill.bad{--c:var(--bad)}.pill.res{--c:var(--res)}.pill.man{--c:var(--man)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--sky);color:var(--blue);font-size:12px;font-weight:600;margin:0 4px 4px 0}
+.muted{color:var(--muted)}.sm{font-size:12.5px}
+.empty{padding:34px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+.empty b{display:block;color:var(--ink);font-family:var(--fd);font-size:18px;margin-bottom:4px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;cursor:pointer;font-weight:600;color:var(--muted);margin-bottom:-1px}
+.tabs button.on{color:var(--blue);border-color:var(--blue)}
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+input[type=text],input[type=email],input[type=search],input[type=password],input[type=date],input[type=number],input[type=tel],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 11px;width:100%;min-width:0;color:var(--text);font-weight:400}
+textarea{resize:vertical;min-height:70px}
+.fl input,.fl select{width:auto;min-width:150px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.form .full{grid-column:1/-1}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+fieldset.cf{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0;background:var(--mist)}
+fieldset.cf legend{padding:0 6px;font-weight:700;color:var(--blue);font-size:13px}
+.mback{position:fixed;inset:0;background:rgba(6,16,32,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow-y:auto}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:620px;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid var(--line)}
+.modal.wide{max-width:900px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mb{padding:18px 20px}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.x{background:none;border:0;cursor:pointer;color:var(--muted);padding:4px;border-radius:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.tt{background:var(--navy);color:var(--onnavy);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);font-weight:500;max-width:88vw}
+.tt.bad{background:var(--bad)}
+.stars{display:inline-flex;gap:2px}
+.stars button{background:none;border:0;cursor:pointer;padding:1px;color:var(--line)}
+.stars button.on{color:#E2A400}
+.stars svg{width:24px;height:24px;fill:currentColor;stroke:none}
+.st{display:inline-flex;gap:1px;color:#E2A400;vertical-align:middle}.st svg{width:14px;height:14px;fill:currentColor}.st .off{color:var(--line)}
+.cover{aspect-ratio:3/4;border-radius:10px;background:linear-gradient(150deg,var(--navy2),var(--navy));color:var(--onnavy);display:grid;place-items:center;font-family:var(--fd);font-size:40px;overflow:hidden;width:100%}
+.cover img{width:100%;height:100%;object-fit:cover}
+.bk{display:flex;gap:14px;cursor:pointer}
+.bk .cover{width:74px;flex:none;font-size:26px}
+.bk h3{font-size:16px;line-height:1.25}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-family:var(--fd);font-size:32px;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.bar{height:8px;background:var(--sky);border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--blue2);border-radius:99px}
+.rk{font-family:var(--fd);font-size:20px;color:var(--blue);width:34px;display:inline-block}
+.ax .it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ax .it:last-of-type{border-bottom:0}
+.ax .nm{flex:1;min-width:140px;font-weight:500;overflow-wrap:anywhere}
+#login{position:fixed;inset:0;z-index:80;background:radial-gradient(1200px 600px at 20% -10%,var(--navy2),var(--navy));overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px}
+.lg-in{width:100%;max-width:880px;color:var(--onnavy)}
+.lg-in h1{color:var(--onnavy);font-size:38px;margin-bottom:6px}
+.lg-in p.s{color:var(--onnavy);margin-bottom:26px}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lg-c{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--onnavy)}
+.lg-c h3{color:var(--onnavy)}.lg-c p{color:var(--onnavy);font-size:13px}
+.lg-c input,.lg-c select{background:#fff;border-color:rgba(6,20,42,.25);color:#06142A}
+.lg-c .btn{justify-content:center}
+.lg-c label{color:var(--onnavy)}
+.pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:260px;overflow:auto}
+body.ro .w{display:none!important}
+body.nocom .c{display:none!important}
+@media(max-width:860px){
+ #app{flex-direction:column}
+ #side{width:auto;height:auto;position:static;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 6px 0 0}.brand small{display:none}
+ #nav{flex-direction:row}#nav button{white-space:nowrap;width:auto}
+ .navsep{display:none}#who{display:none}
+ #top{padding:10px 16px;position:static}
+ #main{padding:18px 16px 60px}
+}
+#sbAuth{position:fixed;inset:0;z-index:95;background:radial-gradient(1200px 600px at 20% -10%,var(--navy2),var(--navy));overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="app" hidden>
+ <aside id="side"><div class="brand"><div class="lg"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14"/></svg></div><div><b id="bn">Biblioteca</b><small>Escolar</small></div></div><nav id="nav" aria-label="Seções"></nav><div id="who"></div></aside>
+ <div id="wrap"><header id="top"><div class="t" id="tt"></div><div id="sv"><i></i><span id="svt"></span></div><button class="btn pri sm" data-a="save" id="svb"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Salvar alterações</button></header><main id="main"></main></div>
+</div>
+<div id="login" hidden></div>
+<div id="sbAuth" hidden></div>
+<div id="modalRoot"></div>
+<div id="toast" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+/* ===== Núcleo ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const fmt=iso=>iso?String(iso).split('-').reverse().join('/'):'';
+const fmtDT=ts=>{const d=new Date(ts);return fmt(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const diffDays=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+const by=(arr,f)=>arr.slice().sort((a,b)=>String(f(a)).localeCompare(String(f(b)),'pt',{numeric:true}));
+const safeName=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,80)||'arquivo';
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const fn1=n=>n==null?'—':n.toFixed(1).replace('.',',');
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.7.2 4.5 2 4.5 5.3"/>',book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>',folder:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2.5h7.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',clip:'<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>',edit:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
+const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const stars=n=>`<span class="st" title="${n==null?'sem nota':fn1(n)}">${[1,2,3,4,5].map(i=>`<span class="${n!=null&&i<=Math.round(n)?'':'off'}">${STAR}</span>`).join('')}</span>`;
+
+const SETORES=['Educação Infantil','Ensino Fundamental I','Ensino Fundamental II'];
+const LEITURA=['Leu até o final','Não terminou','Trocou por achar difícil'];
+const COLS=['turmas','alunos','funcionarios','livros','exemplares','emprestimos','reservas','colecoes','atividades','comentarios','anexos','log','config'];
+const S={};COLS.forEach(c=>S[c]={});
+const L=c=>Object.values(S[c]);
+const LOADED={};
+let batching=false,DLP=null,DBH=null,ASSETS=null,DLS=null,connState='wait',dirty=new Map(),lastSave=null,saving=false,EPOCH=0,ME=null;
+const LS='bib_escolar_v1';
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j)COLS.forEach(c=>{S[c]=j[c]||{}})}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const cfg=()=>S.config.main||{id:'main'};
+function setCfg(p){const c=Object.assign({},cfg(),p,{id:'main'});put('config',c)}
+
+function allowed(col){if(!ME)return col==='config'; if(ME.perfil==='admin')return true;if(ME.perfil==='consulta')return col==='comentarios';return false}
+function put(col,o){if(!allowed(col))return null;if(!o.id)o.id=uid();o.upd=Date.now();S[col][o.id]=o;dirty.set(col+'/'+o.id,'set');EPOCH++;if(!batching){lsSave();updStatus()}return o}
+function del(col,id){if(!allowed(col))return;delete S[col][id];dirty.set(col+'/'+id,'del');EPOCH++;if(!batching){lsSave();updStatus()}}
+function logAct(acao,det){if(ME&&ME.perfil==='admin')put('log',{ts:Date.now(),quem:ME.quem,acao,det:det||''})}
+async function saveNow(manual){
+  if(saving)return;
+  if(!DBH){lsSave();lastSave=Date.now();updStatus();if(manual)toast(connState==='wait'?'Aguardando conexão. As alterações estão guardadas neste navegador.':'Salvo neste navegador.');return}
+  if(!dirty.size){lastSave=lastSave||Date.now();updStatus();if(manual)toast('Tudo já está salvo.');return}
+  saving=true;updStatus();
+  const items=[...dirty.entries()];let fail=0;
+  for(let n=0;n<items.length;n+=10){
+    await Promise.all(items.slice(n,n+10).map(async([k,op])=>{
+      const [c,id]=k.split('/');
+      try{
+        const ref=DBH.collection('bib_'+c).doc(id);
+        if(op==='del')await ref.delete();else if(S[c][id])await ref.set(JSON.parse(JSON.stringify(S[c][id])));
+        if(dirty.get(k)===op)dirty.delete(k);
+      }catch(e){fail++;connState='err'}
+    }));
+  }
+  saving=false;if(!fail){connState='ok';lastSave=Date.now()}
+  updStatus();if(manual)toast(fail?'Não foi possível salvar tudo. Vamos tentar de novo em instantes.':'Alterações salvas.',fail?'bad':'');
+}
+function updStatus(){
+  const el=$('#sv'),t=$('#svt');if(!el)return;
+  const n=DBH?dirty.size:0;el.className=connState==='err'?'err':(n||saving)?'pend':'';
+  const hh=lastSave?new Date(lastSave):null,hm=hh?pad(hh.getHours())+':'+pad(hh.getMinutes())+':'+pad(hh.getSeconds()):'';
+  t.textContent=saving?'Salvando…':connState==='err'?'Falha ao salvar · tentando de novo':n?`${n} alteraç${n>1?'ões':'ão'} para salvar`:!DBH?(connState==='wait'?'Conectando…':'Salvo neste navegador'+(hm?' às '+hm:'')):'Tudo salvo'+(hm?' às '+hm:'');
+}
+/* ===== Supabase (nuvem) ===== */
+const SUPABASE_URL='https://tqzuwmbyrcimkekbhagj.supabase.co';
+const SUPABASE_KEY='sb_publishable_3Faq1Y4HDYoLtUqeoNrkpA_rrIO00kW';
+const BUCKET='anexos';
+let sb=null,started=false;
+function makeDB(sb){
+  const maps={},subs={},timers={};let chan=null,wasUp=false;
+  const names=n=>maps[n]||(maps[n]={});
+  const snap=n=>{const docs=Object.entries(names(n)).map(([id,d])=>({id,data:()=>d}));return{empty:!docs.length,docs,metadata:{fromCache:false}}};
+  const fire=n=>{clearTimeout(timers[n]);timers[n]=setTimeout(()=>{(subs[n]||[]).forEach(x=>{try{x.cb(snap(n))}catch(e){console.error(e)}})},150)};
+  async function loadAll(n){const m={};for(let from=0;;from+=1000){const {data,error}=await sb.from('bib_docs').select('id,data').eq('col',n).range(from,from+999);if(error)throw error;data.forEach(r=>{m[r.id]=r.data});if(data.length<1000)break}maps[n]=m}
+  function resync(){Object.keys(subs).forEach(n=>{loadAll(n).then(()=>fire(n)).catch(()=>{})})}
+  function listen(){
+    if(chan)return;
+    chan=sb.channel('bib_docs_all').on('postgres_changes',{event:'*',schema:'public',table:'bib_docs'},p=>{
+      const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!subs[r.col])return;
+      if(p.eventType==='DELETE')delete names(r.col)[r.id];else names(r.col)[r.id]=r.data;
+      fire(r.col);
+    }).subscribe(st=>{if(st==='SUBSCRIBED'){if(wasUp)resync();wasUp=true}});
+  }
+  return{resync,collection(n){return{
+    doc(id){return{
+      async set(obj){const {error}=await sb.from('bib_docs').upsert({col:n,id,data:obj,upd:obj.upd||Date.now()});if(error)throw error;names(n)[id]=obj},
+      async delete(){const {error}=await sb.from('bib_docs').delete().eq('col',n).eq('id',id);if(error)throw error;delete names(n)[id]}
+    }},
+    onSnapshot(cb,err){(subs[n]=subs[n]||[]).push({cb,err});listen();loadAll(n).then(()=>fire(n)).catch(e=>{err&&err(e)})}
+  }}};
+}
+function makeAssets(sb){const B=sb.storage.from(BUCKET);return{
+  async upload(blob){const id=uid()+Math.random().toString(36).slice(2,6);const {error}=await B.upload(id,blob,{contentType:blob.type||'application/octet-stream',upsert:false});if(error)throw error;return{id}},
+  async delete(id){await B.remove([id])},
+  async url(id){const {data,error}=await B.createSignedUrl(id,3600);if(error)throw error;return data.signedUrl}
+}}
+function initStore(){
+  lsLoad();ASSETS=makeAssets(sb);DBH=makeDB(sb);connState='ok';
+  COLS.forEach(c=>{DBH.collection('bib_'+c).onSnapshot(snap=>{
+    const m={};snap.docs.forEach(d=>{m[d.id]=d.data()});
+    dirty.forEach((op,k)=>{const [cc,id]=k.split('/');if(cc===c){if(op==='set'&&S[c][id])m[id]=S[c][id];else delete m[id]}});
+    S[c]=m;LOADED[c]=1;EPOCH++;lsSave();softRender();
+  },()=>{connState='err';updStatus()})});
+  saveNow(false);
+  setInterval(()=>saveNow(false),20000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow(false);else DBH.resync()});
+}
+function showAuth(msg){
+  $('#app').hidden=true;$('#login').hidden=true;const el=$('#sbAuth');el.hidden=false;
+  el.innerHTML=`<div class="lg-in" style="max-width:420px"><h1>Biblioteca Escolar</h1><p class="s">Entre com a conta da escola para acessar os dados na nuvem.</p><form class="lg-c" id="sbForm"><label class="f">E-mail<input type="email" id="sbEmail" autocomplete="username" required></label><label class="f">Senha<input type="password" id="sbPw" autocomplete="current-password" required></label><div id="sbErr" role="alert" style="font-weight:600;min-height:1.3em">${esc(msg||'')}</div><button class="btn pri" type="submit">Entrar</button></form></div>`;
+  $('#sbForm').onsubmit=async ev=>{ev.preventDefault();const b=$('#sbForm button'),er=$('#sbErr');b.disabled=true;er.textContent='';
+    const {error}=await sb.auth.signInWithPassword({email:$('#sbEmail').value.trim(),password:$('#sbPw').value});b.disabled=false;
+    if(error){er.textContent=/invalid/i.test(error.message)?'E-mail ou senha incorretos.':'Não foi possível entrar: '+error.message;return}
+    startApp()};
+  const f=$('#sbEmail');if(f)f.focus();
+}
+function startApp(){
+  if(started)return;started=true;$('#sbAuth').hidden=true;initStore();showLogin();
+  setTimeout(()=>{if(!LOADED.config){LOADED.config=true;if(!ME)showLogin()}},12000);
+}
+async function sbOut(){try{localStorage.removeItem(LS)}catch(e){}try{await sb.auth.signOut()}catch(e){}location.reload()}
+async function boot(){
+  if(!window.supabase||/COLE_AQUI/.test(SUPABASE_URL+SUPABASE_KEY)){
+    const el=$('#sbAuth');el.hidden=false;
+    el.innerHTML='<div class="lg-in" style="max-width:520px"><h1>Configuração pendente</h1><p class="s">'+(window.supabase?'Preencha SUPABASE_URL e SUPABASE_KEY no início do script do arquivo index.html com os dados do seu projeto Supabase.':'Não foi possível carregar a biblioteca do Supabase. Verifique a conexão com a internet e recarregue a página.')+'</p></div>';return}
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&started)location.reload()});
+  let ses=null;try{ses=(await sb.auth.getSession()).data.session}catch(e){}
+  if(ses)startApp();else showAuth();
+}
+/* senhas (guardadas apenas como hash) */
+function sha256js(s){
+  const P=[];for(let n=2;P.length<64;n++){let ok=1;for(let i=2;i*i<=n;i++)if(n%i===0){ok=0;break}if(ok)P.push(n)}
+  const K=P.map(n=>Math.floor((Math.cbrt(n)%1)*4294967296)>>>0),H=P.slice(0,8).map(n=>Math.floor((Math.sqrt(n)%1)*4294967296)>>>0);
+  const m=new TextEncoder().encode(s),l=m.length,nb=((l+9+63)>>6)<<6,buf=new Uint8Array(nb);buf.set(m);buf[l]=128;
+  const dv=new DataView(buf.buffer);dv.setUint32(nb-8,Math.floor(l*8/4294967296));dv.setUint32(nb-4,(l*8)>>>0);
+  const w=new Uint32Array(64),rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<nb;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const a=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),b=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+a+w[i-7]+b)>>>0}
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+const legacyHash=(pw,salt)=>{let h=5381;const s=salt+':'+pw;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return'x'+h};
+async function hashPw(pw,salt){const s=salt+':'+pw;try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}return sha256js(s)}
+async function setPw(o,pw){o.salt=uid();o.pw=await hashPw(pw,o.salt)}
+async function chkPw(o,pw){if(!o||!o.pw)return false;pw=String(pw||'');const c=[...new Set([pw,pw.normalize('NFC'),pw.normalize('NFD'),pw.trim()])];for(const x of c){if(o.pw===await hashPw(x,o.salt)||o.pw===legacyHash(x,o.salt))return true}return false}
+
+/* ===== Domínio ===== */
+const getT=id=>S.turmas[id],getA=id=>S.alunos[id],getLv=id=>S.livros[id],getEx=id=>S.exemplares[id],getFn=id=>S.funcionarios[id];
+let _ep=-1,_ac=null,_byEx=null,_byAl=null,_nt=null;
+function memo(){if(_ep===EPOCH)return;_ep=EPOCH;_ac=L('emprestimos').filter(e=>!e.devolvidoEm);_byEx={};_byAl={};_ac.forEach(e=>{_byEx[e.exemplarId]=e;(_byAl[e.alunoId]=_byAl[e.alunoId]||[]).push(e)});_nt=null}
+const ativos=()=>{memo();return _ac};
+const loanOfEx=id=>{memo();return _byEx[id]};
+const loansOfAl=id=>{memo();return _byAl[id]||[]};
+const atrasado=e=>!e.devolvidoEm&&e.prazo<today();
+function alunoStatus(a){const ls=loansOfAl(a.id);return{k:!ls.length?'livre':ls.some(atrasado)?'atraso':'emprestado',ls}}
+const ALS={livre:['Livre','ok'],emprestado:['Com livro emprestado','warn'],atraso:['Em atraso','bad']};
+const EXS={disponivel:['Disponível','ok'],emprestado:['Emprestado','warn'],reservado:['Reservado','res'],manutencao:['Em manutenção / extraviado','man']};
+const pill=(k,map)=>`<span class="pill ${map[k][1]}">${map[k][0]}</span>`;
+function exStatus(ex){const l=loanOfEx(ex.id);return l?{k:'emprestado',l}:{k:ex.status||'disponivel'}}
+const exsOf=lv=>L('exemplares').filter(e=>e.livroId===lv);
+function notasMap(){memo();if(_nt)return _nt;const m={};const g=id=>m[id]||(m[id]={doc:[],alu:[],ind:0,sug:0});
+  L('comentarios').forEach(c=>{const x=g(c.livroId);if(c.nota){if(c.papel==='Docente')x.doc.push(+c.nota);else if(c.papel==='Aluno')x.alu.push(+c.nota)}if(c.tipo==='indicacao')x.ind++;if(c.tipo==='sugestao')x.sug++});
+  L('emprestimos').forEach(e=>{const o=e.opiniao;if(o){const x=g(e.livroId);if(o.nota)x.alu.push(+o.nota);if(o.indicar)x.ind++}});
+  return _nt=m}
+const notasDe=id=>notasMap()[id]||{doc:[],alu:[],ind:0,sug:0};
+const cntEmp=()=>{const m={};L('emprestimos').forEach(e=>{m[e.livroId]=(m[e.livroId]||0)+1});return m};
+const turmaLabel=t=>t?`${t.nome}`:'Sem turma';
+const livroLabel=l=>l?`${l.titulo}${l.autor?' / '+l.autor:''}`:'(obra removida)';
+const setorOf=a=>{const t=a&&getT(a.turmaId);return t?t.setor:''};
+
+/* ===== UI base ===== */
+function toast(m,t){const d=document.createElement('div');d.className='tt '+(t||'');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),4200)}
+function closeModal(){$$('.mback').forEach(m=>m.remove());softRender(true)}
+function modal(title,body,o={}){
+  $$('.mback').forEach(m=>m.remove());
+  const m=document.createElement('div');m.className='mback';
+  m.innerHTML=`<div class="modal ${o.wide?'wide':''}" role="dialog" aria-modal="true"><div class="mh"><h3>${esc(title)}</h3><button class="x" data-a="closeModal" aria-label="Fechar">${ic('x')}</button></div><div class="mb">${body}</div>${o.foot===false?'':`<div class="mf"><button class="btn ghost" data-a="closeModal">${o.onOk?'Cancelar':'Fechar'}</button>${o.onOk?`<button class="btn pri" id="mok">${o.ok||'Salvar'}</button>`:''}</div>`}</div>`;
+  $('#modalRoot').append(m);
+  if(o.onOk){const b=$('#mok',m);b.onclick=async()=>{b.disabled=true;try{const r=await o.onOk(m);if(r!==false){$$('.mback').forEach(x=>x.remove());softRender(true)}}catch(e){toast(e.message||String(e),'bad')}b.disabled=false}}
+  refreshAx();const f=$('input:not([type=hidden]):not([type=file]),select,textarea',m);if(f&&!o.nofocus)f.focus();
+  if(o.after)o.after(m);return m;
+}
+function fd(root){const o={};$$('[name]',root).forEach(e=>{if(e.type==='checkbox')o[e.name]=e.checked;else if(e.type==='radio'){if(e.checked)o[e.name]=e.value}else if(e.multiple)o[e.name]=[...e.selectedOptions].map(x=>x.value);else o[e.name]=(e.value||'').trim()});return o}
+const opts=(arr,sel,blank)=>(blank!=null?`<option value="">${esc(blank)}</option>`:'')+arr.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`}).join('');
+const field=(label,inner,cls='')=>`<label class="f ${cls}">${label}${inner}</label>`;
+const starsInput=(name,v=0)=>`<div class="stars" data-name="${name}">${[1,2,3,4,5].map(i=>`<button type="button" data-a="star" data-v="${i}" class="${i<=v?'on':''}" aria-label="${i} estrela${i>1?'s':''}">${STAR}</button>`).join('')}<input type="hidden" name="${name}" value="${v||''}"></div>`;
+const empty=(t,d)=>`<div class="empty"><b>${esc(t)}</b>${d?esc(d):''}</div>`;
+const tbl=(head,rows,cls='')=>`<div class="tw"><table class="t ${cls}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+function confirmBox(msg,onYes,label='Excluir'){modal('Confirmar',`<p>${msg}</p>`,{ok:label,onOk:async()=>{await onYes()}})}
+
+/* ===== Arquivos e fotos ===== */
+function pickFile(accept,cb){const i=document.createElement('input');i.type='file';i.accept=accept;i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)cb(f)};i.addEventListener('cancel',()=>i.remove());i.click()}
+const XLS_ACCEPT='.xlsx,.xls,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain';
+const LIBU={XLSX:['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],jspdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js']};
+const libHas=k=>k==='jspdf'?!!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable):!!window[k];
+function libLoad(urls){return urls.reduce((p,u)=>p.then(()=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=()=>r();document.head.append(s)})),Promise.resolve())}
+function libReady(k,ms=15000){return new Promise(res=>{if(libHas(k))return res(true);let t=0,retried=false;const iv=setInterval(()=>{if(libHas(k)){clearInterval(iv);return res(true)}t+=200;if(t>=3000&&!retried&&LIBU[k]){retried=true;libLoad(LIBU[k])}if(t>=ms){clearInterval(iv);res(false)}},200)})}
+async function needLibA(k){if(await libReady(k))return true;toast('A biblioteca de exportação não carregou. Verifique a conexão com a internet e tente de novo.','bad');return false}
+function img2blob(file,max,q,type='image/jpeg'){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej(new Error('Imagem inválida'))},type,q)};im.onerror=()=>rej(new Error('Não foi possível abrir a imagem.'));im.src=u})}
+const blob2url=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+function pickPhoto(name,m){pickFile('image/*',async f=>{try{const u=await blob2url(await img2blob(f,360,.8));const h=$(`[name=${name}]`,m);h.value=u;const p=$('.pv',m);if(p)p.innerHTML=`<img src="${u}" alt="">`}catch(e){toast(e.message,'bad')}})}
+const photoField=(name,val,label)=>`<div class="full row"><div class="avatar pv">${val?`<img src="${esc(val)}" alt="">`:ic('clip')}</div><div><button type="button" class="btn sm" data-a="photo" data-n="${name}">${label}</button><input type="hidden" name="${name}" value="${esc(val||'')}"><div class="muted sm" style="margin-top:4px">Foto opcional. Tire na hora ou escolha da galeria.</div></div></div>`;
+const kb=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function addAnexo(t,i){
+  pickFile('image/*,.pdf,application/pdf,'+XLS_ACCEPT,async f=>{try{
+    let blob=f,nome=f.name,tipo=f.type;const ext=nome.split('.').pop().toLowerCase();
+    if(/^image\//.test(tipo)){blob=await img2blob(f,1600,.82);tipo='image/jpeg'}
+    else if(ext==='pdf')tipo='application/pdf';
+    else if(ext==='xlsx'||ext==='xls'){if(!await libReady('XLSX'))throw new Error('O leitor de planilhas não carregou. Verifique a conexão com a internet e tente de novo.');const wb=XLSX.read(await f.arrayBuffer());const csv=wb.SheetNames.map(n=>(wb.SheetNames.length>1?'# '+n+'\n':'')+XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n');blob=new Blob([csv],{type:'text/csv'});tipo='text/csv';nome=nome.replace(/\.[^.]+$/,'')+'.csv'}
+    else if(ext==='csv')tipo='text/csv';else if(ext==='txt')tipo='text/plain';
+    else throw new Error('Formato não aceito. Envie foto, PDF, CSV, TXT ou planilha Excel.');
+    const rec={t,i,nome,tipo,tam:blob.size,data:today(),por:ME.quem||''};
+    let up=false;if(ASSETS){try{const r=await ASSETS.upload(blob);rec.assetId=r.id;up=true}catch(e){if(blob.size>350000)throw new Error((e&&e.message)||'Não foi possível enviar o arquivo.')}}
+    if(!up){if(blob.size>350000)throw new Error('Arquivo grande demais para salvar sem o armazenamento de arquivos.');rec.dataUrl=await blob2url(blob)}
+    put('anexos',rec);logAct('Arquivo anexado',nome+' ('+refLabel(t,i)+')');refreshAx();saveNow(false);toast('Arquivo anexado'+(/xls/.test(ext)?' (planilha guardada como tabela CSV)':''));
+  }catch(e){toast(e.message||'Falha ao anexar','bad')}});
+}
+function refLabel(t,i){const m={aluno:()=>getA(i)?.nome,livro:()=>getLv(i)?.titulo,turma:()=>getT(i)?.nome,funcionario:()=>getFn(i)?.nome,atividade:()=>S.atividades[i]?.titulo,colecao:()=>S.colecoes[i]?.nome,importacao:()=>'Importação de planilha',geral:()=>'Arquivo geral'};return((m[t]||(()=>''))())||'(removido)'}
+const REFN={aluno:'Aluno',livro:'Obra',turma:'Turma',funcionario:'Funcionário',atividade:'Atividade',colecao:'Coleção',importacao:'Importação'};
+const anexUrl=async a=>a.dataUrl||(a.assetId?await ASSETS.url(a.assetId):(a.url||''));
+function axHTML(t,i){
+  const ls=by(L('anexos').filter(a=>a.t===t&&a.i===i),a=>a.data+a.upd).reverse();
+  return `<div class="ch"><b>Arquivos anexados <span class="muted">(${ls.length})</span></b><button class="btn sm w" data-a="axAdd" data-t="${t}" data-i="${i}">${ic('clip')}Anexar foto, PDF ou planilha</button></div>`+
+  (ls.length?ls.map(a=>`<div class="it"><span class="nm">${esc(a.nome)}</span><span class="muted sm">${kb(a.tam||0)} · ${fmt(a.data)}</span><button class="btn sm" data-a="axOpen" data-id="${a.id}">Abrir</button><button class="btn sm" data-a="axDl" data-id="${a.id}">${ic('dl')}Baixar</button><button class="btn sm danger w" data-a="axDel" data-id="${a.id}">Remover</button></div>`).join(''):'<p class="muted sm" style="margin-top:8px">Nenhum arquivo anexado ainda.</p>');
+}
+const axBox=(t,i)=>`<div class="ax" data-t="${t}" data-i="${i}">${axHTML(t,i)}</div>`;
+function refreshAx(){$$('.ax').forEach(e=>{e.innerHTML=axHTML(e.dataset.t,e.dataset.i)})}
+async function anexBlob(a){if(a.dataUrl){const r=await fetch(a.dataUrl);return r.blob()}const r=await fetch(await anexUrl(a));return r.blob()}
+async function anexText(a){if(a.dataUrl){const b=a.dataUrl.split(',');return b[0].includes('base64')?decodeURIComponent(escape(atob(b[1]))):decodeURIComponent(b[1])}return (await fetch(await anexUrl(a))).text()}
+async function openAnexo(id){
+  const a=S.anexos[id];if(!a)return;let src='';try{src=await anexUrl(a)}catch(e){return toast('Não foi possível abrir o arquivo.','bad')}
+  if(/^image\//.test(a.tipo))return modal(a.nome,`<img src="${esc(src)}" alt="${esc(a.nome)}" style="max-width:100%;border-radius:8px">`,{wide:1,foot:false});
+  if(a.tipo==='application/pdf')return modal(a.nome,`<p>O PDF abre em uma nova aba.</p><p style="margin-top:12px"><a class="btn pri" href="${esc(src)}" target="_blank" rel="noopener">Abrir PDF</a></p>`,{foot:false});
+  try{const txt=await anexText(a);let h;
+    if(a.tipo==='text/csv'&&await libReady('XLSX',5000)){const wb=XLSX.read(txt,{type:'string'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}).slice(0,200);h=`<div class="tw"><table class="t"><tbody>${rows.map((r,k)=>`<tr>${r.map(c=>k?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="muted sm" style="margin-top:8px">Mostrando até 200 linhas.</p>`}
+    else h=`<div class="pre">${esc(txt.slice(0,20000))}</div>`;
+    modal(a.nome,h,{wide:1,foot:false});
+  }catch(e){modal(a.nome,`<p>Não foi possível mostrar o conteúdo aqui.</p>${src?`<p style="margin-top:12px"><a class="btn" href="${esc(src)}" target="_blank" rel="noopener">Abrir arquivo</a></p>`:''}`,{foot:false})}
+}
+async function saveFile(name,blob){try{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('Arquivo gerado: '+name)}catch(e){toast('Não foi possível salvar o arquivo.','bad')}}
+
+/* ===== Exportação (Excel e PDF) ===== */
+const XMIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function needLib(k){if(window[k])return true;toast('A biblioteca de exportação não carregou. Verifique a conexão e tente de novo.','bad');return false}
+async function exportTable(sp,f){
+  const fnm=safeName(sp.file||sp.title)+'_'+today();
+  if(f==='xlsx'){if(!await needLibA('XLSX'))return;
+    const aoa=[[sp.title],...(sp.sub||[]).map(s=>[s]),[],sp.headers,...sp.rows];
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=sp.headers.map((h,i)=>({wch:Math.min(50,Math.max(String(h).length,...sp.rows.slice(0,60).map(r=>String(r[i]??'').length))+2)}));
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,safeName(sp.title).slice(0,30)||'Planilha');
+    saveFile(fnm+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:XMIME}));
+  }else{if(!await needLibA('jspdf'))return;const {jsPDF}=window.jspdf;
+    const d=new jsPDF({orientation:sp.headers.length>6?'l':'p',unit:'pt',format:'a4'});
+    d.setFontSize(16);d.setTextColor(12,37,71);d.text(sp.title,40,48);d.setFontSize(10);d.setTextColor(80,95,120);let y=66;
+    (sp.sub||[]).forEach(s=>{d.text(String(s),40,y);y+=14});
+    d.autoTable({head:[sp.headers],body:sp.rows,startY:y+6,styles:{fontSize:8.5,cellPadding:4},headStyles:{fillColor:[22,65,122]},alternateRowStyles:{fillColor:[240,245,252]},margin:{left:40,right:40}});
+    const n=d.internal.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFontSize(8);d.setTextColor(120);d.text('Gerado em '+fmt(today())+' · página '+p+' de '+n,40,d.internal.pageSize.getHeight()-20)}
+    saveFile(fnm+'.pdf',d.output('blob'));
+  }
+}
+const expBtns=k=>`<button class="btn sm" data-a="exp" data-k="${k}" data-f="xlsx">${ic('dl')}Excel</button><button class="btn sm" data-a="exp" data-k="${k}" data-f="pdf">${ic('dl')}PDF</button>`;
+const REP={};
+/* ===== Movimentações com confirmação por senha ===== */
+function cfBlock(noAluno,alunoId){
+  const fs=by(L('funcionarios'),f=>f.nome);
+  const none=!fs.length?`<p class="full muted sm">Cadastre pelo menos um profissional em <b>Funcionários</b> para registrar movimentações.</p>`:'';
+  return `<fieldset class="cf"><legend>${ic('lock')} Confirmação por senha</legend><div class="form">${none}
+  <label class="f full">Profissional responsável pelo registro<select name="cf_func" data-i="cfToggle"><option value="">Selecione…</option>${fs.map(f=>`<option value="${f.id}">${esc(f.nome)}${f.cargo?' — '+esc(f.cargo):''}</option>`).join('')}</select></label>
+  <label class="f full" data-cf="fhave">Senha do profissional<input type="password" name="cf_fpw" autocomplete="off"></label>
+  <p class="full muted sm" data-cf="fnew" hidden>Primeiro uso: este profissional ainda não tem senha. Crie uma agora.</p>
+  <label class="f" data-cf="fnew" hidden>Criar senha<input type="password" name="cf_fnew" autocomplete="new-password"></label><label class="f" data-cf="fnew" hidden>Repetir senha<input type="password" name="cf_fnew2" autocomplete="new-password"></label>
+  ${noAluno?'':`<label class="f full" data-cf="ahave">Senha do aluno<input type="password" name="cf_apw" autocomplete="off"></label>
+  <p class="full muted sm" data-cf="anew" hidden>Primeiro uso: este aluno ainda não tem senha. Ele cria uma agora.</p>
+  <label class="f" data-cf="anew" hidden>Criar senha do aluno<input type="password" name="cf_anew" autocomplete="new-password"></label><label class="f" data-cf="anew" hidden>Repetir senha<input type="password" name="cf_anew2" autocomplete="new-password"></label>`}
+  </div></fieldset>`;
+}
+function cfToggle(m){
+  const f=getFn($('[name=cf_func]',m)?.value),aEl=$('[name=alunoId]',m),a=aEl?getA(aEl.value):null;
+  const show=(k,v)=>$$(`[data-cf=${k}]`,m).forEach(e=>{e.hidden=!v});
+  show('fhave',!f||!!f.pw);show('fnew',!!f&&!f.pw);show('ahave',!a||!!a.pw);show('anew',!!a&&!a.pw);
+}
+async function readConfirm(m,aluno,noAluno){
+  const v=fd(m),f=getFn(v.cf_func);if(!f)throw new Error('Selecione o profissional responsável.');
+  const pwOk=async(o,have,n1,n2,who)=>{if(o.pw){if(!await chkPw(o,have))throw new Error('Senha '+who+' incorreta.');return null}
+    if(!n1||n1.length<4)throw new Error('A senha '+who+' precisa ter pelo menos 4 caracteres.');if(n1!==n2)throw new Error('As senhas '+who+' não conferem.');return n1};
+  const fnew=await pwOk(f,v.cf_fpw,v.cf_fnew,v.cf_fnew2,'do profissional');
+  let anew=null;if(!noAluno){if(!aluno)throw new Error('Selecione o aluno.');anew=await pwOk(aluno,v.cf_apw,v.cf_anew,v.cf_anew2,'do aluno')}
+  if(fnew){await setPw(f,fnew);put('funcionarios',f)}
+  if(anew){await setPw(aluno,anew);put('alunos',aluno)}
+  return f;
+}
+function reservaFecha(exId,ok){L('reservas').filter(r=>r.exemplarId===exId&&r.ativa).forEach(r=>{r.ativa=false;r.fim=today();r.resultado=ok?'retirada':'cancelada';put('reservas',r)})}
+function criarEmprestimo(a,ex,f,prazo,via){
+  const e=put('emprestimos',{exemplarId:ex.id,livroId:ex.livroId,alunoId:a.id,turmaId:a.turmaId||'',data:today(),prazo,renov:[],funcRetiradaId:f.id,confRetirada:{ts:Date.now(),aluno:via||'senha do aluno',func:'senha do profissional'}});
+  if(ex.status==='reservado'){ex.status='disponivel';delete ex.reservaAlunoId;put('exemplares',ex);reservaFecha(ex.id,true)}
+  logAct('Retirada de livro',`${livroLabel(getLv(ex.livroId))} [${ex.codigo}] → ${a.nome}. Responsável: ${f.nome}`);return e;
+}
+const prazoPadrao=()=>addDays(today(),+cfg().prazo||7);
+function openRetirada(pre={}){
+  const als=by(L('alunos'),a=>a.nome);if(!als.length)return toast('Cadastre alunos antes de registrar uma retirada.','bad');
+  const exs=by(L('exemplares').filter(e=>['disponivel','reservado'].includes(exStatus(e).k)),e=>e.codigo);
+  const body=`<div class="form"><label class="f full">Aluno<select name="alunoId" data-i="cfToggle">${als.map(a=>`<option value="${a.id}"${a.id===pre.alunoId?' selected':''}>${esc(a.nome)} — ${esc(turmaLabel(getT(a.turmaId)))}</option>`).join('')}</select></label>
+  <label class="f">Código do exemplar<input type="text" name="codigo" list="dlEx" value="${esc(pre.codigo||'')}" data-i="exInfo" autocomplete="off" placeholder="Digite, leia o código ou escolha"></label>
+  <label class="f">Data da retirada<input type="text" value="${fmt(today())}" disabled></label>
+  <div class="full muted" id="exInfo"></div>
+  <label class="f">Devolução prevista<input type="date" name="prazo" value="${prazoPadrao()}"></label></div>
+  <datalist id="dlEx">${exs.map(e=>`<option value="${esc(e.codigo)}">${esc(livroLabel(getLv(e.livroId)))}</option>`).join('')}</datalist>${cfBlock(false)}`;
+  modal('Registrar retirada',body,{ok:'Confirmar retirada',after:m=>{cfToggle(m);exInfo($('[name=codigo]',m))},onOk:async m=>{
+    const v=fd(m),a=getA(v.alunoId),ex=L('exemplares').find(e=>norm(e.codigo)===norm(v.codigo));
+    if(!ex)throw new Error('Código de exemplar não encontrado no acervo.');
+    const st=exStatus(ex);if(st.k==='emprestado')throw new Error('Este exemplar já está emprestado.');if(st.k==='manutencao')throw new Error('Este exemplar está em manutenção ou extraviado.');
+    if(st.k==='reservado'&&ex.reservaAlunoId!==a.id)throw new Error('Este exemplar está reservado para outro aluno.');
+    if(!v.prazo||v.prazo<today())throw new Error('Informe uma data de devolução a partir de hoje.');
+    const f=await readConfirm(m,a);criarEmprestimo(a,ex,f,v.prazo);saveNow(false);toast('Retirada registrada e confirmada.');
+  }});
+}
+function exInfo(inp){
+  const el=$('#exInfo');if(!el||!inp)return;const v=inp.value.trim();if(!v){el.innerHTML='';return}
+  const ex=L('exemplares').find(e=>norm(e.codigo)===norm(v));
+  el.innerHTML=ex?`<b>${esc(livroLabel(getLv(ex.livroId)))}</b> · ${pill(exStatus(ex).k,EXS)}`:'<span class="muted">Código não encontrado.</span>';
+}
+function opinionFields(){return `<fieldset class="cf"><legend>Opinião do aluno sobre o livro (opcional)</legend><div class="form">
+  <div class="full"><div class="muted sm" style="font-weight:600;margin-bottom:4px">Nota</div>${starsInput('nota',0)}</div>
+  ${field('Como foi a leitura?',`<select name="leitura">${opts(LEITURA,'','Selecione…')}</select>`,'full')}
+  ${field('Comentário do aluno',`<textarea name="coment" placeholder="O que achou do livro?"></textarea>`,'full')}
+  <label class="full row" style="gap:8px"><input type="checkbox" name="indicar"> Indicar este livro para outros leitores</label></div></fieldset>`}
+function openDevolucao(id){
+  const e=S.emprestimos[id];if(!e)return;const a=getA(e.alunoId),lv=getLv(e.livroId),ex=getEx(e.exemplarId);
+  const body=`<p><b>${esc(livroLabel(lv))}</b> <span class="muted">[${esc(ex?.codigo||'')}]</span><br>Aluno: ${esc(a?.nome||'')} · Retirado em ${fmt(e.data)} · Previsto ${fmt(e.prazo)}${atrasado(e)?` · <span style="color:var(--bad);font-weight:600">${diffDays(today(),e.prazo)} dia(s) de atraso</span>`:''}</p>
+  <input type="hidden" name="alunoId" value="${e.alunoId}">${opinionFields()}${cfBlock(false)}`;
+  modal('Registrar devolução',body,{ok:'Confirmar devolução',wide:1,after:cfToggle,onOk:async m=>{
+    const v=fd(m),f=await readConfirm(m,a);
+    e.devolvidoEm=today();e.funcDevolucaoId=f.id;e.confDevolucao={ts:Date.now(),aluno:'senha do aluno',func:'senha do profissional'};
+    if(v.nota||v.leitura||v.coment||v.indicar)e.opiniao={nota:+v.nota||0,leitura:v.leitura||'',coment:v.coment||'',indicar:!!v.indicar,data:today()};
+    put('emprestimos',e);logAct('Devolução de livro',`${livroLabel(lv)} [${ex?.codigo||''}] ← ${a?.nome}. Responsável: ${f.name||f.nome}`);saveNow(false);toast('Devolução registrada e confirmada.');
+  }});
+}
+function openRenovar(id){
+  const e=S.emprestimos[id];if(!e)return;const a=getA(e.alunoId);
+  const body=`<p><b>${esc(livroLabel(getLv(e.livroId)))}</b><br>${esc(a?.nome||'')} · prazo atual ${fmt(e.prazo)}</p><div class="form" style="margin-top:12px"><input type="hidden" name="alunoId" value="${e.alunoId}">${field('Nova data de devolução','<input type="date" name="prazo" value="'+prazoPadrao()+'">')}</div>${cfBlock(false)}`;
+  modal('Renovar empréstimo',body,{ok:'Confirmar renovação',after:cfToggle,onOk:async m=>{
+    const v=fd(m);if(!v.prazo||v.prazo<=e.prazo&&v.prazo<today())throw new Error('Informe uma nova data válida.');
+    const f=await readConfirm(m,a);e.renov=(e.renov||[]).concat(today());e.prazo=v.prazo;put('emprestimos',e);logAct('Renovação',`${livroLabel(getLv(e.livroId))} · ${a?.nome} · novo prazo ${fmt(v.prazo)}. Responsável: ${f.nome}`);saveNow(false);toast('Renovação registrada.');
+  }});
+}
+function openLote(turmaId){
+  const t=getT(turmaId),als=by(L('alunos').filter(a=>a.turmaId===turmaId),a=>a.nome);if(!als.length)return toast('Esta turma ainda não tem alunos.','bad');
+  const exs=by(L('exemplares').filter(e=>exStatus(e).k==='disponivel'),e=>e.codigo);
+  const body=`<p class="muted" style="margin-bottom:12px">Retirada em grupo da turma. Informe o código do exemplar de cada aluno que levará livro. Alunos sem código ficam de fora.</p>
+  ${tbl(['Aluno','Código do exemplar','Livro'],als.map(a=>`<tr><td>${esc(a.nome)}</td><td><input type="text" list="dlEx" data-lote="${a.id}" data-i="loteInfo" autocomplete="off" style="min-width:130px"></td><td class="muted sm" data-lt="${a.id}"></td></tr>`))}
+  <datalist id="dlEx">${exs.map(e=>`<option value="${esc(e.codigo)}">${esc(livroLabel(getLv(e.livroId)))}</option>`).join('')}</datalist>
+  <div class="form" style="margin-top:14px">${field('Devolução prevista','<input type="date" name="prazo" value="'+prazoPadrao()+'">')}</div>${cfBlock(true)}
+  <p class="muted sm" style="margin-top:8px">Na retirada em lote, quem confirma é o profissional responsável (mediação da professora). A senha individual do aluno não é pedida.</p>`;
+  modal('Empréstimo em lote — '+t.nome,body,{wide:1,ok:'Confirmar retirada da turma',after:cfToggle,onOk:async m=>{
+    const v=fd(m),rows=$$('[data-lote]',m).map(i=>({a:getA(i.dataset.lote),code:i.value.trim()})).filter(r=>r.code);
+    if(!rows.length)throw new Error('Informe pelo menos um código de exemplar.');
+    if(!v.prazo||v.prazo<today())throw new Error('Informe uma data de devolução a partir de hoje.');
+    const seen=new Set(),pairs=rows.map(r=>{const ex=L('exemplares').find(e=>norm(e.codigo)===norm(r.code));if(!ex)throw new Error(`Código "${r.code}" não encontrado (${r.a.nome}).`);
+      if(exStatus(ex).k!=='disponivel'&&!(exStatus(ex).k==='reservado'&&ex.reservaAlunoId===r.a.id))throw new Error(`O exemplar "${r.code}" não está disponível (${r.a.nome}).`);if(seen.has(ex.id))throw new Error(`O código "${r.code}" foi repetido.`);seen.add(ex.id);return{a:r.a,ex}});
+    const f=await readConfirm(m,null,true);pairs.forEach(p=>criarEmprestimo(p.a,p.ex,f,v.prazo,'lote mediado pelo profissional'));saveNow(false);toast(pairs.length+' retirada(s) registrada(s).');
+  }});
+}
+function openReserva(pre={}){
+  const als=by(L('alunos'),a=>a.nome),lvs=by(L('livros'),l=>l.titulo);if(!als.length||!lvs.length)return toast('Cadastre alunos e obras antes de reservar.','bad');
+  modal('Nova reserva',`<div class="form">${field('Aluno',`<select name="alunoId">${als.map(a=>`<option value="${a.id}"${a.id===pre.alunoId?' selected':''}>${esc(a.nome)} — ${esc(turmaLabel(getT(a.turmaId)))}</option>`).join('')}</select>`,'full')}${field('Obra',`<select name="livroId">${lvs.map(l=>`<option value="${l.id}"${l.id===pre.livroId?' selected':''}>${esc(livroLabel(l))}</option>`).join('')}</select>`,'full')}</div><p class="muted sm" style="margin-top:10px">O primeiro exemplar disponível fica reservado até a retirada pelo aluno.</p>`,{ok:'Reservar',onOk:m=>{
+    const v=fd(m),ex=exsOf(v.livroId).find(e=>exStatus(e).k==='disponivel');if(!ex)throw new Error('Não há exemplar disponível desta obra para reservar.');
+    ex.status='reservado';ex.reservaAlunoId=v.alunoId;put('exemplares',ex);put('reservas',{exemplarId:ex.id,livroId:v.livroId,alunoId:v.alunoId,data:today(),ativa:true});
+    logAct('Reserva',`${livroLabel(getLv(v.livroId))} para ${getA(v.alunoId).nome}`);toast('Reserva registrada.');
+  }});
+}
+
+/* ===== Navegação ===== */
+let V={view:'inicio',id:null,tab:null};const F={};
+const NAV=[['inicio','Painel','home'],['turmas','Turmas e alunos','users'],['acervo','Acervo','book'],['emprestimos','Empréstimos','swap'],['atividades','Atividades','cal'],['colecoes','Coleções','layers'],['ranking','Ranking','trophy'],['relatorios','Relatórios','chart'],['funcionarios','Funcionários','user'],['arquivos','Arquivos e importação','folder'],['auditoria','Auditoria','shield'],['config','Configurações','gear']];
+const navFor=()=>ME.perfil==='admin'?NAV:ME.perfil==='consulta'?[['turma','Minha turma','users'],['acervo','Acervo','book'],['ranking','Ranking','trophy']]:[['acervo','Consultar acervo','search']];
+function go(view,id,tab){if(ME.perfil==='consulta'&&view==='turmas')view='turma';V={view,id:id||null,tab:tab||null};if(ME.perfil==='consulta'&&view==='turma')V.id=ME.turmaId;if(ME.perfil==='consulta'&&view==='aluno'&&getA(id)?.turmaId!==ME.turmaId)return;render();window.scrollTo(0,0)}
+let rT=null;function softRender(force){clearTimeout(rT);rT=setTimeout(()=>{if(!ME){if(!document.activeElement||!$('#login').contains(document.activeElement))showLogin();return}const ae=document.activeElement;if(!force&&($('.mback')||(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&$('#main').contains(ae))))return;render()},force?0:120)}
+const parentOf={aluno:'turmas',turma:'turmas',turmaDia:'turmas',obra:'acervo',colecao:'colecoes'};
+function render(){
+  if(!ME)return showLogin();
+  $('#login').hidden=true;$('#app').hidden=false;
+  document.body.classList.toggle('ro',ME.perfil!=='admin');document.body.classList.toggle('nocom',ME.perfil==='balcao');
+  $('#bn').textContent=cfg().escola||'Biblioteca';
+  const nv=navFor();if(!nv.some(n=>n[0]===V.view)&&!['aluno','turma','dia','obra','colecao'].includes(V.view))V={view:nv[0][0],id:null};
+  if(ME.perfil==='consulta'&&V.view==='turma')V.id=ME.turmaId;
+  const cur=parentOf[V.view]||V.view;
+  $('#nav').innerHTML=nv.map(n=>`<button data-a="go" data-v="${n[0]}" class="${n[0]===cur||(n[0]==='turma'&&V.view==='aluno')?'on':''}">${ic(n[2])}${n[1]}</button>`).join('')+(ME.perfil==='balcao'?`<div class="navsep">Modo balcão</div><button data-a="exitBalcao">${ic('lock')}Sair do modo balcão</button>`:'');
+  $('#who').innerHTML=`<b>${esc(ME.quem)}</b>${ME.perfil==='admin'?'Administrador Master':ME.perfil==='consulta'?'Consulta pedagógica · somente leitura':'Tela bloqueada · só pesquisa'}<br><button class="btn sm ghost" style="margin-top:8px;color:var(--onnavy);border-color:rgba(6,20,42,.35)" data-a="logout">Sair</button>`;
+  const vw=VIEWS[V.view]||VIEWS.inicio;$('#tt').textContent=vw.title?vw.title():'';
+  $('#main').innerHTML=vw();refreshAx();updStatus();$('#svb').hidden=ME.perfil!=='admin'&&ME.perfil!=='consulta';
+  if(vw.after)vw.after();
+}
+function logout(){saveNow(false);ME=null;showLogin()}
+function showLogin(){
+  $('#app').hidden=true;const el=$('#login');el.hidden=false;
+  const waiting=connState==='wait'&&!DBH||(DBH&&!LOADED.config);
+  const c=cfg(),hasAdmin=!!c.adminPw,tms=by(L('turmas'),t=>t.nome);
+  el.innerHTML=`<div class="lg-in"><h1>${esc(c.escola||'Biblioteca Escolar')}</h1><p class="s">Acompanhamento de acervo, leitores e atividades.${waiting?' Carregando dados…':''}</p>
+  <div class="lg-grid">
+   <div class="lg-c"><h3>Administrador Master</h3><p>Biblioteca ou Direção. Acesso total.</p>
+    ${hasAdmin?`<label class="f">Quem está acessando<select id="lgQuem"><option>Biblioteca</option><option>Direção</option></select></label><label class="f">Senha geral<input type="password" id="lgPw" autocomplete="current-password"></label>`:`<p><b>Primeiro acesso.</b> Crie a senha geral do administrador.</p><label class="f">Quem está acessando<select id="lgQuem"><option>Biblioteca</option><option>Direção</option></select></label><label class="f">Criar senha geral<input type="password" id="lgPw" autocomplete="new-password"></label><label class="f">Repetir senha<input type="password" id="lgPw2" autocomplete="new-password"></label>`}
+    <button class="btn pri" data-a="loginAdmin" ${waiting?'disabled':''}>${hasAdmin?'Entrar':'Criar senha e entrar'}</button></div>
+   <div class="lg-c"><h3>Consulta pedagógica</h3><p>Professoras regentes. Visualiza a própria turma e o catálogo; pode comentar e avaliar obras.</p>
+    ${tms.length?`<label class="f">Turma<select id="lgTurma">${tms.map(t=>`<option value="${t.id}">${esc(t.nome)}${t.professor?' — '+esc(t.professor):''}</option>`).join('')}</select></label>${c.consultaPw?'<label class="f">Senha da consulta<input type="password" id="lgCPw"></label>':''}`:'<p>Nenhuma turma cadastrada ainda.</p>'}
+    <button class="btn" data-a="loginConsulta" ${tms.length&&!waiting?'':'disabled'}>Entrar</button></div>
+   <div class="lg-c"><h3>Modo balcão</h3><p>Tela bloqueada para alunos pesquisarem se um livro está disponível. Retiradas exigem a biblioteca ou a direção.</p><button class="btn" data-a="loginBalcao">Abrir modo balcão</button></div>
+  </div><p style="margin-top:20px"><button class="btn sm" data-a="sbOut">Desconectar este computador da conta</button></p></div>`;
+}
+async function loginAdmin(){
+  const q=$('#lgQuem').value,pw=$('#lgPw').value,c=cfg();
+  if(c.adminPw){if(!await chkPw({pw:c.adminPw,salt:c.adminSalt},pw))return toast('Senha incorreta.','bad')}
+  else{if(pw.length<4)return toast('A senha precisa ter pelo menos 4 caracteres.','bad');if(pw!==$('#lgPw2').value)return toast('As senhas não conferem.','bad');const o={};await setPw(o,pw);ME={perfil:'admin',quem:q};setCfg({adminPw:o.pw,adminSalt:o.salt});saveNow(false)}
+  ME={perfil:'admin',quem:q};logAct('Entrada no sistema','Login: '+q);V={view:'inicio'};render();
+}
+async function loginConsulta(){
+  const t=getT($('#lgTurma').value),c=cfg();if(!t)return;
+  if(c.consultaPw&&!await chkPw({pw:c.consultaPw,salt:c.consultaSalt},$('#lgCPw').value))return toast('Senha incorreta.','bad');
+  ME={perfil:'consulta',quem:'Consulta pedagógica'+(t.professor?' · '+t.professor:''),turmaId:t.id,nome:t.professor||'Docente'};V={view:'turma',id:t.id};render();
+}
+function loginBalcao(){ME={perfil:'balcao',quem:'Balcão'};V={view:'acervo'};render()}
+function exitBalcao(){modal('Sair do modo balcão',`<p class="muted" style="margin-bottom:10px">Informe a senha geral do administrador.</p>${field('Senha geral','<input type="password" name="pw">')}`,{ok:'Sair',onOk:async m=>{const c=cfg();if(!await chkPw({pw:c.adminPw,salt:c.adminSalt},fd(m).pw))throw new Error('Senha incorreta.');ME=null;showLogin()}})}
+/* ===== Telas: painel, turmas, alunos ===== */
+const VIEWS={};
+const head=(t,sub,acts)=>`<div class="head"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts||''}</div></div>`;
+const alunoLink=a=>a?`<a href="#" data-a="go" data-v="aluno" data-id="${a.id}" style="color:var(--blue);font-weight:600;text-decoration:none">${esc(a.nome)}</a>`:'—';
+const loanTxt=e=>{const lv=getLv(e.livroId);return esc(lv?lv.titulo:'(obra removida)')};
+
+VIEWS.inicio=()=>{
+  const at=ativos(),atr=at.filter(atrasado),empt=!L('turmas').length&&!L('livros').length;
+  const k=[[L('livros').length,'Obras'],[L('exemplares').length,'Exemplares'],[at.length,'Emprestados agora'],[atr.length,'Em atraso'],[L('alunos').length,'Alunos']];
+  const sets=SETORES.map(s=>{const ts=L('turmas').filter(t=>t.setor===s),ids=new Set(ts.map(t=>t.id)),als=L('alunos').filter(a=>ids.has(a.turmaId)),lo=at.filter(e=>ids.has(getA(e.alunoId)?.turmaId));
+    return`<div class="card bk" style="cursor:pointer;display:block" data-a="go" data-v="turmas" data-tab="${esc(s)}"><h3>${s}</h3><p class="muted" style="margin:4px 0 12px">${ts.length} turma(s) · ${als.length} aluno(s)</p><div class="row"><span class="pill warn">${lo.length} com livro</span><span class="pill bad">${lo.filter(atrasado).length} em atraso</span></div></div>`}).join('');
+  const lista=by(atr,e=>e.prazo).slice(0,10);
+  return head('Painel',fmt(today())+' · visão geral da biblioteca')+
+  (empt?`<div class="empty" style="margin-bottom:20px"><b>Comece por aqui</b>1) Cadastre as turmas em <i>Turmas e alunos</i> · 2) Cadastre os funcionários que farão os registros · 3) Cadastre as obras e exemplares em <i>Acervo</i>. Também é possível importar planilhas em <i>Arquivos e importação</i>.</div>`:'')+
+  `<div class="kpis">${k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><h2 style="margin-bottom:12px">Setores</h2><div class="grid">${sets}</div>
+  <h2 style="margin:26px 0 12px">Pendências em atraso</h2>${lista.length?tbl(['Aluno','Turma','Livro','Previsto','Atraso'],lista.map(e=>{const a=getA(e.alunoId);return`<tr class="lk" data-a="go" data-v="aluno" data-id="${e.alunoId}"><td>${esc(a?.nome||'')}</td><td>${esc(turmaLabel(getT(a?.turmaId)))}</td><td>${loanTxt(e)}</td><td>${fmt(e.prazo)}</td><td><span class="pill bad">${diffDays(today(),e.prazo)} dia(s)</span></td></tr>`})):empty('Nenhuma pendência','Nenhum livro está com a devolução vencida.')}`;
+};
+VIEWS.inicio.title=()=>'Painel';
+
+VIEWS.turmas=()=>{
+  const s=V.tab&&SETORES.includes(V.tab)?V.tab:(F.setor||SETORES[0]);F.setor=s;V.tab=null;
+  const ts=by(L('turmas').filter(t=>t.setor===s),t=>t.nome);
+  return head('Turmas e alunos','Setor → turma → aluno','<button class="btn pri w" data-a="turmaNew">'+ic('plus')+'Nova turma</button>')+
+  `<div class="tabs">${SETORES.map(x=>`<button class="${x===s?'on':''}" data-a="setor" data-v="${esc(x)}">${x}</button>`).join('')}</div>`+
+  (ts.length?`<div class="grid">${ts.map(t=>{const als=L('alunos').filter(a=>a.turmaId===t.id),lo=als.filter(a=>alunoStatus(a).k!=='livre').length,at=als.filter(a=>alunoStatus(a).k==='atraso').length;
+    return`<div class="card" style="cursor:pointer" data-a="go" data-v="turma" data-id="${t.id}"><h3>${esc(t.nome)}</h3><p class="muted" style="margin:2px 0 12px">${t.professor?'Profª/Prof. '+esc(t.professor):'Professor(a) não informado'}</p><div class="row"><span class="chip">${als.length} aluno(s)</span><span class="pill warn">${lo} com livro</span>${at?`<span class="pill bad">${at} em atraso</span>`:''}</div></div>`}).join('')}</div>`:empty('Nenhuma turma neste setor','Use “Nova turma” para cadastrar a primeira.'));
+};
+VIEWS.turmas.title=()=>'Turmas e alunos';
+
+function turmaModal(id,setor){
+  const t=id?getT(id):{setor:setor||SETORES[0]};
+  modal(id?'Editar turma':'Nova turma',`<div class="form">${field('Setor',`<select name="setor">${opts(SETORES,t.setor)}</select>`,'full')}${field('Turma (ex.: 1º Ano A)',`<input type="text" name="nome" value="${esc(t.nome||'')}">`)}${field('Professor(a) regente',`<input type="text" name="professor" value="${esc(t.professor||'')}">`)}</div>${id?`<div style="margin-top:16px">${axBox('turma',id)}</div>`:''}`,{onOk:m=>{
+    const v=fd(m);if(!v.nome)throw new Error('Informe o nome da turma.');put('turmas',Object.assign(t,{setor:v.setor,nome:v.nome,professor:v.professor}));logAct(id?'Turma editada':'Turma criada',v.nome);F.setor=v.setor;saveNow(false);
+  }});
+}
+function pendTexto(tid){const t=getT(tid);const ls=by(ativos().filter(e=>getA(e.alunoId)?.turmaId===tid&&atrasado(e)),e=>getA(e.alunoId)?.nome);
+  return`Pendências de devolução — ${t.nome}${t.professor?' ('+t.professor+')':''} — ${fmt(today())}\n`+(ls.length?ls.map(e=>`• ${getA(e.alunoId).nome}: "${getLv(e.livroId)?.titulo||''}" — previsto ${fmt(e.prazo)} (${diffDays(today(),e.prazo)} dia(s) de atraso)`).join('\n'):'Nenhuma pendência.')}
+function medalha(a){const m=+cfg().meta;if(!m)return null;const d=new Date(),ini=d.getFullYear()+(d.getMonth()<6?'-01-01':'-07-01');const n=L('emprestimos').filter(e=>e.alunoId===a.id&&e.devolvidoEm&&e.devolvidoEm>=ini).length;return{n,m,ok:n>=m}}
+VIEWS.turma=()=>{
+  const t=getT(V.id);if(!t)return empty('Turma não encontrada');
+  const als=by(L('alunos').filter(a=>a.turmaId===t.id),a=>a.nome);
+  const fI=t.setor===SETORES[1];let dest='';
+  if(fI){const y=new Date().getFullYear()+'-01-01';const cnt=als.map(a=>[a,L('emprestimos').filter(e=>e.alunoId===a.id&&e.devolvidoEm&&e.devolvidoEm>=y).length]).sort((x,y)=>y[1]-x[1])[0];if(cnt&&cnt[1]>0)dest=`<div class="card" style="margin-bottom:16px"><b>Leitor destaque da sala</b> · ${alunoLink(cnt[0])} <span class="muted">— ${cnt[1]} livro(s) devolvido(s) neste ano</span></div>`}
+  REP.alunosTurma=()=>({title:'Alunos — '+t.nome,sub:[t.setor+(t.professor?' · Professor(a): '+t.professor:''),'Situação em '+fmt(today())],headers:['Aluno','Nº Leitor','Situação','Livro atual','Devolução prevista','Contato dos responsáveis'],rows:als.map(a=>{const s=alunoStatus(a);return[a.nome,a.nLeitor||'',ALS[s.k][0],s.ls.map(e=>getLv(e.livroId)?.titulo||'').join('; '),s.ls.map(e=>fmt(e.prazo)).join('; '),a.contato||'']}),file:'Alunos '+t.nome});
+  return head(esc(t.nome),esc(t.setor)+(t.professor?' · Professor(a): '+esc(t.professor):''),
+    `<button class="btn pri w" data-a="dia" data-id="${t.id}">${ic('book')}Dia de Biblioteca</button>${t.setor===SETORES[0]?`<button class="btn w" data-a="lote" data-id="${t.id}">Empréstimo em lote</button>`:''}<button class="btn" data-a="pend" data-id="${t.id}">Pendências da turma</button><button class="btn w" data-a="alunoNew" data-id="${t.id}">${ic('plus')}Novo aluno</button>${expBtns('alunosTurma')}<button class="btn w" data-a="turmaEdit" data-id="${t.id}">${ic('edit')}Editar turma</button>`)+dest+
+    (als.length?tbl(['Aluno','Nº Leitor','Situação','Livro atual','Previsto'],als.map(a=>{const s=alunoStatus(a);return`<tr class="lk" data-a="go" data-v="aluno" data-id="${a.id}"><td><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="avatar" style="width:34px;height:34px;font-size:15px">${a.foto?`<img src="${esc(a.foto)}" alt="">`:esc(a.nome.charAt(0))}</span><b>${esc(a.nome)}</b></div></td><td>${esc(a.nLeitor||'')}</td><td>${pill(s.k,ALS)}</td><td>${s.ls.map(loanTxt).join('<br>')||'<span class="muted">—</span>'}</td><td>${s.ls.map(e=>fmt(e.prazo)).join('<br>')}</td></tr>`})):empty('Esta turma ainda não tem alunos','Cadastre um aluno ou importe uma planilha.'))+
+    `<div class="card" style="margin-top:18px">${axBox('turma',t.id)}</div>`;
+};
+VIEWS.turma.title=()=>'Turma';
+
+function alunoModal(id,turmaId){
+  const a=id?getA(id):{turmaId};
+  const ts=by(L('turmas'),t=>t.setor+t.nome);
+  modal(id?'Editar aluno':'Novo aluno',`<div class="form">${photoField('foto',a.foto,'Tirar ou escolher foto')}${field('Nome completo',`<input type="text" name="nome" value="${esc(a.nome||'')}">`,'full')}
+  ${field('Turma',`<select name="turmaId"><option value="">Sem turma</option>${ts.map(t=>`<option value="${t.id}"${t.id===a.turmaId?' selected':''}>${esc(t.setor)} — ${esc(t.nome)}</option>`).join('')}</select>`)}${field('Nº Leitor',`<input type="text" name="nLeitor" value="${esc(a.nLeitor||'')}">`)}
+  ${field('Contato dos responsáveis',`<input type="text" name="contato" value="${esc(a.contato||'')}">`,'full')}${field('Gêneros favoritos (separe por vírgula)',`<input type="text" name="generos" value="${esc((a.generos||[]).join(', '))}">`,'full')}${field('Observações',`<textarea name="obs">${esc(a.obs||'')}</textarea>`,'full')}</div>${id?`<div style="margin-top:16px">${axBox('aluno',id)}</div>`:''}`,{wide:1,after:m=>{},onOk:m=>{
+    const v=fd(m);if(!v.nome)throw new Error('Informe o nome do aluno.');
+    put('alunos',Object.assign(a,{nome:v.nome,turmaId:v.turmaId,nLeitor:v.nLeitor,contato:v.contato,foto:v.foto,obs:v.obs,generos:v.generos.split(',').map(x=>x.trim()).filter(Boolean)}));logAct(id?'Aluno editado':'Aluno cadastrado',v.nome);saveNow(false);
+  }});
+}
+function senhaModal(tipo,id){
+  const o=tipo==='aluno'?getA(id):getFn(id);
+  modal('Senha — '+o.nome,`<p class="muted" style="margin-bottom:12px">${o.pw?'Esta pessoa já tem senha. Defina uma nova para substituir.':'Defina a senha usada para confirmar entregas e devoluções.'}</p><div class="form">${field('Nova senha','<input type="password" name="p1" autocomplete="new-password">')}${field('Repetir senha','<input type="password" name="p2" autocomplete="new-password">')}</div>`,{onOk:async m=>{
+    const v=fd(m);if(!v.p1||v.p1.length<4)throw new Error('A senha precisa ter pelo menos 4 caracteres.');if(v.p1!==v.p2)throw new Error('As senhas não conferem.');
+    await setPw(o,v.p1);put(tipo==='aluno'?'alunos':'funcionarios',o);logAct('Senha definida',(tipo==='aluno'?'Aluno: ':'Funcionário: ')+o.nome);saveNow(false);toast('Senha salva.');
+  }});
+}
+const loansAl=(a,de,ate)=>by(L('emprestimos').filter(e=>e.alunoId===a.id&&(!de||e.data>=de)&&(!ate||e.data<=ate)),e=>e.data+e.upd);
+function alunoStats(ls){const dev=ls.filter(e=>e.devolvidoEm),notas=ls.map(e=>e.opiniao?.nota).filter(Boolean),gen={};ls.forEach(e=>{const g=getLv(e.livroId)?.genero;if(g)gen[g]=(gen[g]||0)+1});
+  return{ret:ls.length,dev:dev.length,media:avg(notas),fim:ls.filter(e=>e.opiniao?.leitura===LEITURA[0]).length,gen:Object.entries(gen).sort((a,b)=>b[1]-a[1])}}
+function repAluno(a,de,ate){
+  const ls=loansAl(a,de,ate),st=alunoStats(ls),t=getT(a.turmaId);
+  return{title:'Relatório de desenvolvimento de leitura — '+a.nome,file:'Relatorio leitura '+a.nome,sub:[`Turma: ${t?t.nome:'—'}${t?.professor?' · Professor(a): '+t.professor:''}${a.nLeitor?' · Nº Leitor: '+a.nLeitor:''}`,`Período: ${de||ate?(de?fmt(de):'início')+' a '+(ate?fmt(ate):'hoje'):'todo o histórico'}`,`Livros retirados: ${st.ret} · Devolvidos: ${st.dev} · Lidos até o final: ${st.fim} · Média das notas do aluno: ${fn1(st.media)}`,'Gêneros lidos: '+(st.gen.map(g=>`${g[0]} (${g[1]})`).join(', ')||'—')],
+    headers:['Retirada','Título','Autor','Gênero','Devolução','Nota','Leitura','Comentário do aluno'],rows:ls.map(e=>{const l=getLv(e.livroId),o=e.opiniao||{};return[fmt(e.data),l?.titulo||'',l?.autor||'',l?.genero||'',fmt(e.devolvidoEm),o.nota||'',o.leitura||'',o.coment||'']})};
+}
+async function exportFicha(id,f){
+  const a=getA(id),t=getT(a.turmaId),ls=loansAl(a);
+  const rows=ls.map(e=>{const l=getLv(e.livroId),x=getEx(e.exemplarId);return[x?.codigo||'',livroLabel(l),fmt(e.data),fmt(e.devolvidoEm),(e.renov||[]).map(fmt).join(', ')]});
+  const blocks=Math.max(2,Math.ceil(rows.length/15)),nm=safeName('Ficha de registro '+a.nome)+'_'+today();
+  if(f==='xlsx'){if(!await needLibA('XLSX'))return;const aoa=[],mg=[];
+    for(let b=0;b<blocks;b++){const r=aoa.length,ch=rows.slice(b*15,b*15+15);
+      aoa.push(['REGISTRO DE EMPRÉSTIMO DE LIVROS','','','','','','','']);aoa.push(['Aluno',a.nome,'','','','','Nº Leitor: ',a.nLeitor||'']);aoa.push(['Turma',t?.nome||'','Professor (a):','',t?.professor||'','','','']);aoa.push(['Nº Livro','Nome do Livro / Autor','','','','Data','Devolução','Renovação']);
+      for(let i=0;i<15;i++){const x=ch[i];aoa.push(x?[x[0],x[1],'','','',x[2],x[3],x[4]]:['','','','','','','','']);mg.push({s:{r:r+4+i,c:1},e:{r:r+4+i,c:4}})}
+      aoa.push(['','','','','','','','']);mg.push({s:{r,c:0},e:{r,c:7}},{s:{r:r+1,c:1},e:{r:r+1,c:5}},{s:{r:r+2,c:2},e:{r:r+2,c:3}},{s:{r:r+2,c:4},e:{r:r+2,c:7}},{s:{r:r+3,c:1},e:{r:r+3,c:4}})}
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!merges']=mg;ws['!cols']=[{wch:10},{wch:18},{wch:14},{wch:14},{wch:14},{wch:12},{wch:14},{wch:16}];
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Ficha');saveFile(nm+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:XMIME}));
+  }else{if(!await needLibA('jspdf'))return;const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'});
+    for(let b=0;b<blocks;b++){if(b&&b%2===0)d.addPage();const y0=b%2?440:30,ch=rows.slice(b*15,b*15+15);
+      d.setFillColor(12,37,71);d.rect(40,y0,515,22,'F');d.setTextColor(255);d.setFontSize(11);d.text('REGISTRO DE EMPRÉSTIMO DE LIVROS',297,y0+15,{align:'center'});
+      d.setTextColor(20,35,60);d.setFontSize(9.5);d.setDrawColor(150,170,200);
+      d.rect(40,y0+22,515,36);d.text('Aluno: '+a.nome,46,y0+35);d.text('Nº Leitor: '+(a.nLeitor||''),440,y0+35);d.text('Turma: '+(t?.nome||''),46,y0+51);d.text('Professor (a): '+(t?.professor||''),200,y0+51);
+      const body=[];for(let i=0;i<15;i++)body.push(ch[i]||['','','','','']);
+      d.autoTable({startY:y0+58,head:[['Nº Livro','Nome do Livro / Autor','Data','Devolução','Renovação']],body,theme:'grid',styles:{fontSize:8.5,cellPadding:3,lineColor:[150,170,200],lineWidth:.5,textColor:[20,35,60]},headStyles:{fillColor:[22,65,122],textColor:255},columnStyles:{0:{cellWidth:55},2:{cellWidth:60},3:{cellWidth:62},4:{cellWidth:70}},margin:{left:40,right:40},pageBreak:'avoid'});}
+    saveFile(nm+'.pdf',d.output('blob'));}
+}
+VIEWS.aluno=()=>{
+  const a=getA(V.id);if(!a)return empty('Aluno não encontrado');const t=getT(a.turmaId),s=alunoStatus(a),de=F.rpDe||'',ate=F.rpAte||'';
+  const all=loansAl(a),ls=loansAl(a,de,ate),st=alunoStats(ls),md=getT(a.turmaId)?.setor===SETORES[1]?medalha(a):null;
+  const ats=by(L('atividades').filter(x=>(x.turmaId&&x.turmaId===a.turmaId)),x=>x.data).reverse().slice(0,8);
+  const tl=all.slice().reverse();
+  return head(esc(a.nome),'Passaporte de leitura · pasta individual',`<button class="btn pri w" data-a="retirada" data-id="${a.id}">${ic('swap')}Registrar retirada</button><button class="btn w" data-a="reservar" data-id="${a.id}">Reservar livro</button><button class="btn w" data-a="alunoEdit" data-id="${a.id}">${ic('edit')}Editar dados</button><button class="btn w" data-a="senha" data-t="aluno" data-id="${a.id}">${ic('lock')}${a.pw?'Redefinir':'Definir'} senha</button>`)+
+  `<div class="stack"><div class="card"><div class="row" style="gap:18px;align-items:flex-start;flex-wrap:nowrap"><div class="avatar">${a.foto?`<img src="${esc(a.foto)}" alt="">`:esc(a.nome.charAt(0))}</div><div style="min-width:0"><div class="row" style="margin-bottom:6px">${pill(s.k,ALS)}${a.pw?'':'<span class="chip">Sem senha definida</span>'}</div>
+   <p><b>Turma:</b> ${t?`<a href="#" data-a="go" data-v="turma" data-id="${t.id}" style="color:var(--blue)">${esc(t.nome)}</a> (${esc(t.setor)})`:'—'} · <b>Professor(a):</b> ${esc(t?.professor||'—')}</p><p><b>Nº Leitor:</b> ${esc(a.nLeitor||'—')} · <b>Contato dos responsáveis:</b> ${esc(a.contato||'—')}</p>
+   <p style="margin-top:6px"><b>Gêneros favoritos:</b> ${(a.generos||[]).map(g=>`<span class="chip">${esc(g)}</span>`).join('')||'<span class="muted">não informado</span>'}</p>${a.obs?`<p class="muted" style="margin-top:4px">${esc(a.obs)}</p>`:''}${md?`<p style="margin-top:8px"><span class="chip">${md.ok?'Medalha conquistada':'Meta do semestre'}: ${md.n} de ${md.m} livros no semestre</span></p>`:''}</div></div></div>
+  <div class="card"><div class="ch"><h3>Livros com o aluno agora</h3></div>${s.ls.length?tbl(['Livro','Retirada','Previsto','Renovações',''],s.ls.map(e=>`<tr><td>${loanTxt(e)}</td><td>${fmt(e.data)}</td><td>${fmt(e.prazo)} ${atrasado(e)?'<span class="pill bad">atraso</span>':''}</td><td>${(e.renov||[]).length}</td><td class="tr w"><button class="btn sm" data-a="renovar" data-id="${e.id}">Renovar</button> <button class="btn sm pri" data-a="devolver" data-id="${e.id}">Devolver</button></td></tr>`)):'<p class="muted">Nenhum livro emprestado.</p>'}</div>
+  <div class="card"><div class="ch"><h3>Relatório de desenvolvimento</h3><div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:6px">De<input type="date" id="rpDe" value="${de}" data-c="rp" style="width:auto"></label><label class="f" style="flex-direction:row;align-items:center;gap:6px">Até<input type="date" id="rpAte" value="${ate}" data-c="rp" style="width:auto"></label><button class="btn sm" data-a="repAluno" data-id="${a.id}" data-f="xlsx">${ic('dl')}Excel</button><button class="btn sm" data-a="repAluno" data-id="${a.id}" data-f="pdf">${ic('dl')}PDF</button></div></div>
+   <div class="kpis" style="margin:0 0 12px"><div class="kpi"><b>${st.ret}</b><span>Retirados</span></div><div class="kpi"><b>${st.dev}</b><span>Devolvidos</span></div><div class="kpi"><b>${st.fim}</b><span>Lidos até o final</span></div><div class="kpi"><b>${fn1(st.media)}</b><span>Média das notas dadas</span></div></div>
+   <p><b>Gêneros lidos no período:</b> ${st.gen.map(g=>`<span class="chip">${esc(g[0])} · ${g[1]}</span>`).join('')||'<span class="muted">sem registros</span>'}</p><p class="muted sm" style="margin-top:6px">Use este relatório nas reuniões com professor, educador e família. Filtre o período acima antes de exportar.</p></div>
+  <div class="card"><div class="ch"><h3>Linha do tempo de leituras</h3><div class="row"><button class="btn sm" data-a="ficha" data-id="${a.id}" data-f="xlsx">${ic('dl')}Ficha de registro (Excel)</button><button class="btn sm" data-a="ficha" data-id="${a.id}" data-f="pdf">${ic('dl')}Ficha de registro (PDF)</button></div></div>
+   ${tl.length?tbl(['Retirada','Livro','Devolução','Nota','Leitura','Comentário do aluno'],tl.map(e=>{const o=e.opiniao||{};return`<tr><td>${fmt(e.data)}</td><td>${loanTxt(e)}</td><td>${e.devolvidoEm?fmt(e.devolvidoEm):'<span class="pill warn">em andamento</span>'}</td><td>${o.nota?stars(o.nota):'—'}</td><td>${esc(o.leitura||'—')}</td><td>${esc(o.coment||'')}</td></tr>`})):'<p class="muted">Nenhuma leitura registrada ainda.</p>'}</div>
+  ${ats.length?`<div class="card"><h3>Atividades da turma</h3>${tbl(['Data','Atividade','Tipo'],ats.map(x=>`<tr><td>${fmt(x.data)}</td><td>${esc(x.titulo)}</td><td>${esc(x.tipo||'')}</td></tr>`))}</div>`:''}
+  <div class="card">${axBox('aluno',a.id)}</div></div>`;
+};
+VIEWS.aluno.title=()=>'Pasta do aluno';
+
+VIEWS.turmaDia=null;
+VIEWS.dia=()=>{
+  const t=getT(V.id);if(!t)return empty('Turma não encontrada');const als=by(L('alunos').filter(a=>a.turmaId===t.id),a=>a.nome);
+  return head('Dia de Biblioteca — '+esc(t.nome),'Somente esta turma. Digite ou leia o código do exemplar (leitor de código de barras funciona como teclado).',`<button class="btn" data-a="go" data-v="turma" data-id="${t.id}">Voltar à turma</button>`)+
+  `<div class="card w" style="margin-bottom:16px"><div class="fl" style="margin:0"><label class="f">Aluno (para retirada)<select id="diaAluno">${als.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select></label><label class="f" style="flex:1;min-width:200px">Código do exemplar<input type="text" id="diaCode" placeholder="Código do exemplar e Enter" autocomplete="off"></label><button class="btn pri" data-a="diaScan" style="align-self:flex-end">Registrar</button></div><p class="muted sm" style="margin-top:8px">Se o exemplar estiver emprestado, abre a devolução. Se estiver disponível, abre a retirada para o aluno escolhido.</p></div>`+
+  (als.length?tbl(['Aluno','Situação','Livro atual','Previsto',''],als.map(a=>{const s=alunoStatus(a);return`<tr><td>${alunoLink(a)}</td><td>${pill(s.k,ALS)}</td><td>${s.ls.map(loanTxt).join('<br>')||'—'}</td><td>${s.ls.map(e=>fmt(e.prazo)).join('<br>')}</td><td class="tr w"><button class="btn sm" data-a="retirada" data-id="${a.id}">Retirar</button>${s.ls.map(e=>` <button class="btn sm pri" data-a="devolver" data-id="${e.id}">Devolver</button>`).join('')}</td></tr>`})):empty('Sem alunos nesta turma'));
+};
+VIEWS.dia.title=()=>'Dia de Biblioteca';
+/* ===== Acervo ===== */
+const distinct=(col,f)=>[...new Set(L(col).map(f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+function colLivros(c){const cr=c.crit||{},has=cr.genero||cr.faixa||cr.autor||cr.editora||cr.termo;
+  return L('livros').filter(l=>(c.livroIds||[]).includes(l.id)||(has&&(!cr.genero||norm(l.genero)===norm(cr.genero))&&(!cr.faixa||l.faixa===cr.faixa)&&(!cr.autor||norm(l.autor).includes(norm(cr.autor)))&&(!cr.editora||norm(l.editora).includes(norm(cr.editora)))&&(!cr.termo||norm(l.titulo).includes(norm(cr.termo)))))}
+const dispInfo=l=>{const ex=exsOf(l.id),d=ex.filter(e=>exStatus(e).k==='disponivel').length;return{n:ex.length,d}};
+VIEWS.acervo=()=>{
+  const gs=distinct('livros',l=>l.genero),fs=distinct('livros',l=>l.faixa),cs=by(L('colecoes'),c=>c.nome);
+  REP.acervo=()=>({title:'Acervo de obras',sub:['Gerado em '+fmt(today())],headers:['Título','Autor','Editora','Gênero','Faixa/setor','Exemplares','Disponíveis','Média docentes','Média alunos','Indicações'],rows:by(L('livros'),l=>l.titulo).map(l=>{const d=dispInfo(l),n=notasDe(l.id);return[l.titulo,l.autor||'',l.editora||'',l.genero||'',l.faixa||'',d.n,d.d,fn1(avg(n.doc)),fn1(avg(n.alu)),n.ind]}),file:'Acervo'});
+  return head('Acervo de obras literárias','Pesquise, veja disponibilidade, indicações, sugestões e comentários.',`<button class="btn pri w" data-a="obraNew">${ic('plus')}Nova obra</button><button class="btn w" data-a="impGo" data-b="livros">Importar planilha</button>${expBtns('acervo')}`)+
+  `<div class="fl"><input type="search" placeholder="Buscar por título, autor, editora ou código" data-i="filt" data-k="aq" value="${esc(F.aq||'')}" style="min-width:260px"><select data-i="filt" data-k="ag">${opts(gs,F.ag||'','Todos os gêneros')}</select><select data-i="filt" data-k="af">${opts(fs,F.af||'','Todas as faixas')}</select><select data-i="filt" data-k="ad">${opts([['d','Com exemplar disponível'],['n','Sem exemplar disponível']],F.ad||'','Qualquer disponibilidade')}</select>${cs.length?`<select data-i="filt" data-k="ac">${opts(cs.map(c=>[c.id,c.nome]),F.ac||'','Todas as coleções')}</select>`:''}</div><div id="list">${VIEWS.acervo.list()}</div>`;
+};
+VIEWS.acervo.list=()=>{
+  const q=norm(F.aq),col=F.ac?S.colecoes[F.ac]:null,cl=col?new Set(colLivros(col).map(l=>l.id)):null;
+  const codes={};L('exemplares').forEach(e=>{(codes[e.livroId]=codes[e.livroId]||[]).push(norm(e.codigo))});
+  const ls=by(L('livros'),l=>l.titulo).filter(l=>{if(F.ag&&l.genero!==F.ag)return false;if(F.af&&l.faixa!==F.af)return false;if(cl&&!cl.has(l.id))return false;
+    if(F.ad){const d=dispInfo(l).d;if(F.ad==='d'&&!d)return false;if(F.ad==='n'&&d)return false}
+    return !q||norm([l.titulo,l.autor,l.editora,l.genero].join(' ')).includes(q)||(codes[l.id]||[]).some(c=>c.includes(q))});
+  if(!ls.length)return empty(L('livros').length?'Nenhuma obra encontrada':'O acervo está vazio','Use “Nova obra” ou importe uma planilha.');
+  return `<p class="muted sm" style="margin-bottom:10px">${ls.length} obra(s)</p><div class="grid">${ls.slice(0,300).map(l=>{const d=dispInfo(l),n=notasDe(l.id);
+    return`<div class="card bk" data-a="go" data-v="obra" data-id="${l.id}"><div class="cover">${l.capa?`<img src="${esc(l.capa)}" alt="">`:esc((l.titulo||'?').charAt(0))}</div><div style="min-width:0"><h3>${esc(l.titulo)}</h3><p class="muted sm">${esc(l.autor||'Autor não informado')}</p><div style="margin:6px 0 4px">${l.genero?`<span class="chip">${esc(l.genero)}</span>`:''}${l.faixa?`<span class="chip">${esc(l.faixa)}</span>`:''}</div>
+    ${d.n?`<span class="pill ${d.d?'ok':'warn'}">${d.d} de ${d.n} disponível(is)</span>`:'<span class="pill man">Sem exemplares</span>'}<div class="sm muted" style="margin-top:6px">${n.doc.length||n.alu.length?`Docentes ${stars(avg(n.doc))}<br>Alunos ${stars(avg(n.alu))}`:'Sem avaliações'}${n.ind?` · ${n.ind} indicação(ões)`:''}</div></div></div>`}).join('')}</div>${ls.length>300?'<p class="muted sm">Mostrando 300. Refine a busca.</p>':''}`;
+};
+VIEWS.acervo.title=()=>'Acervo';
+function nextCodigo(){let n=cfg().seq||0;const used=new Set(L('exemplares').map(e=>norm(e.codigo)));let c;do{n++;c='EX-'+String(n).padStart(5,'0')}while(used.has(norm(c)));setCfg({seq:n});return c}
+function addExemplares(lvId,qtd,codes){const used=new Set(L('exemplares').map(e=>norm(e.codigo)));const list=codes.length?codes:Array.from({length:qtd},()=>null);
+  list.forEach(c=>{const code=c||nextCodigo();if(used.has(norm(code)))throw new Error(`O código "${code}" já existe.`);used.add(norm(code));put('exemplares',{livroId:lvId,codigo:code,status:'disponivel'})})}
+function obraModal(id){
+  const l=id?getLv(id):{};const gs=distinct('livros',x=>x.genero);
+  modal(id?'Editar obra':'Nova obra',`<div class="form">${photoField('capa',l.capa,'Foto da capa')}${field('Título',`<input type="text" name="titulo" value="${esc(l.titulo||'')}">`,'full')}${field('Autor',`<input type="text" name="autor" value="${esc(l.autor||'')}">`)}${field('Editora',`<input type="text" name="editora" value="${esc(l.editora||'')}">`)}${field('Gênero',`<input type="text" name="genero" list="dlGen" value="${esc(l.genero||'')}">`)}<datalist id="dlGen">${gs.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>${field('Faixa etária / setor indicado',`<select name="faixa">${opts(SETORES,l.faixa||'','Não informada')}</select>`)}
+  ${id?'':field('Exemplares a cadastrar agora',`<input type="number" name="qtd" min="0" max="50" value="1">`)}</div>${id?`<div style="margin-top:16px">${axBox('livro',id)}</div>`:'<p class="muted sm" style="margin-top:10px">Cada exemplar recebe um código único gerado automaticamente. Fotos e PDFs da obra podem ser anexados depois de salvar.</p>'}`,{wide:1,onOk:m=>{
+    const v=fd(m);if(!v.titulo)throw new Error('Informe o título da obra.');
+    const o=put('livros',Object.assign(l,{titulo:v.titulo,autor:v.autor,editora:v.editora,genero:v.genero,faixa:v.faixa,capa:v.capa}));
+    if(!id){const q=Math.max(0,Math.min(50,+v.qtd||0));if(q)addExemplares(o.id,q,[]);V={view:'obra',id:o.id}}
+    logAct(id?'Obra editada':'Obra cadastrada',v.titulo);saveNow(false);
+  }});
+}
+function exModal(id,lvId){
+  const x=id?getEx(id):{status:'disponivel'},st=id?exStatus(x).k:'disponivel',lock=st==='emprestado'||st==='reservado';
+  modal(id?'Editar exemplar':'Adicionar exemplares',id?`<div class="form">${field('Código único',`<input type="text" name="codigo" value="${esc(x.codigo)}">`)}${field('Situação',`<select name="status" ${lock?'disabled':''}>${opts([['disponivel','Disponível'],['manutencao','Em manutenção / extraviado']],x.status)}</select>`)}${field('Observação',`<input type="text" name="obs" value="${esc(x.obs||'')}">`,'full')}</div>${lock?'<p class="muted sm" style="margin-top:8px">A situação muda sozinha enquanto o exemplar está emprestado ou reservado.</p>':''}`:
+    `<div class="form">${field('Quantidade',`<input type="number" name="qtd" min="1" max="50" value="1">`)}${field('Códigos (opcional, um por linha)',`<textarea name="codes" placeholder="Deixe em branco para gerar códigos automáticos"></textarea>`,'full')}</div>`,{onOk:m=>{
+    const v=fd(m);
+    if(id){if(!v.codigo)throw new Error('Informe o código.');if(L('exemplares').some(e=>e.id!==id&&norm(e.codigo)===norm(v.codigo)))throw new Error('Já existe outro exemplar com este código.');x.codigo=v.codigo;if(!lock)x.status=v.status;x.obs=v.obs;put('exemplares',x)}
+    else{const codes=(v.codes||'').split('\n').map(s=>s.trim()).filter(Boolean);addExemplares(lvId,Math.max(1,Math.min(50,+v.qtd||1)),codes)}
+    logAct('Exemplar '+(id?'editado':'adicionado'),livroLabel(getLv(lvId||x.livroId)));saveNow(false);
+  }});
+}
+VIEWS.obra=()=>{
+  const l=getLv(V.id);if(!l)return empty('Obra não encontrada');const n=notasDe(l.id),exs=by(exsOf(l.id),e=>e.codigo),cs=by(L('comentarios').filter(c=>c.livroId===l.id),c=>c.data+c.upd).reverse();
+  const hist=L('emprestimos').filter(e=>e.livroId===l.id).length;
+  const me=ME.perfil==='consulta'?ME.nome:'';
+  return head(esc(l.titulo),esc(l.autor||'Autor não informado'),`<button class="btn" data-a="go" data-v="acervo">Voltar ao acervo</button><button class="btn w" data-a="obraEdit" data-id="${l.id}">${ic('edit')}Editar</button><button class="btn danger w" data-a="obraDel" data-id="${l.id}">Excluir</button>`)+
+  `<div class="grid g2"><div class="card"><div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:16px"><div class="cover" style="width:120px;flex:none">${l.capa?`<img src="${esc(l.capa)}" alt="">`:esc(l.titulo.charAt(0))}</div><div style="min-width:0"><p><b>Editora:</b> ${esc(l.editora||'—')}</p><p><b>Gênero:</b> ${esc(l.genero||'—')}</p><p><b>Faixa/setor:</b> ${esc(l.faixa||'—')}</p><p><b>Retiradas registradas:</b> ${hist}</p><p style="margin-top:8px">Docentes ${stars(avg(n.doc))} <span class="muted">${fn1(avg(n.doc))} (${n.doc.length})</span></p><p>Alunos ${stars(avg(n.alu))} <span class="muted">${fn1(avg(n.alu))} (${n.alu.length})</span></p><p><span class="chip">${n.ind} indicação(ões)</span><span class="chip">${n.sug} sugestão(ões)</span></p></div></div></div>
+  <div class="card"><div class="ch"><h3>Exemplares</h3><button class="btn sm w" data-a="exNew" data-id="${l.id}">${ic('plus')}Adicionar</button></div>${exs.length?tbl(['Código','Situação','Com quem / até',''],exs.map(e=>{const s=exStatus(e),a=s.l&&getA(s.l.alunoId);return`<tr><td><b>${esc(e.codigo)}</b>${e.obs?`<div class="muted sm">${esc(e.obs)}</div>`:''}</td><td>${pill(s.k,EXS)}</td><td>${s.l?`${alunoLink(a)} <span class="muted sm">${esc(turmaLabel(getT(a?.turmaId)))} · até ${fmt(s.l.prazo)}</span>`:s.k==='reservado'?esc(getA(e.reservaAlunoId)?.nome||''):'—'}</td><td class="tr w"><button class="btn sm" data-a="exEdit" data-id="${e.id}">Editar</button> <button class="btn sm danger" data-a="exDel" data-id="${e.id}">Remover</button></td></tr>`})):'<p class="muted">Nenhum exemplar cadastrado.</p>'}</div></div>
+  <div class="card" style="margin-top:16px">${axBox('livro',l.id)}<p class="muted sm" style="margin-top:8px">Anexe fotos da obra (capa, contracapa, páginas) ou o PDF para registro.</p></div>
+  <div class="card" style="margin-top:16px"><h3>Indicações, sugestões e comentários</h3>
+   <div class="c" id="comForm"><div class="form" style="margin-bottom:14px">${field('Quem está comentando',`<input type="text" name="autor" value="${esc(me)}">`)}${field('Papel',`<select name="papel">${opts(['Docente','Aluno','Bibliotecário'],ME.perfil==='consulta'?'Docente':'Bibliotecário')}</select>`)}${field('Tipo',`<select name="tipo">${opts([['comentario','Comentário'],['indicacao','Indicação'],['sugestao','Sugestão de uso']],'comentario')}</select>`)}${field('Indicada para',`<select name="para">${opts(SETORES,'','Não se aplica')}</select>`)}<div class="full"><div class="muted sm" style="font-weight:600;margin-bottom:4px">Nota (opcional)</div>${starsInput('nota',0)}</div>${field('Texto',`<textarea name="texto" placeholder="Comentário, motivo da indicação ou sugestão de como usar a obra"></textarea>`,'full')}<div class="full"><button class="btn pri" data-a="comAdd">Publicar</button></div></div></div>
+   ${cs.length?cs.map(c=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><div><b>${esc(c.autor)}</b> <span class="chip">${esc(c.papel)}</span><span class="chip">${esc({comentario:'Comentário',indicacao:'Indicação',sugestao:'Sugestão de uso'}[c.tipo]||'')}</span>${c.para?`<span class="chip">Para ${esc(c.para)}</span>`:''}${c.nota?stars(c.nota):''} <span class="muted sm">${fmt(c.data)}</span></div><button class="btn sm danger w" data-a="comDel" data-id="${c.id}">Remover</button></div>${c.texto?`<p style="margin-top:4px">${esc(c.texto)}</p>`:''}</div>`).join(''):'<p class="muted">Ainda não há comentários, indicações ou sugestões para esta obra.</p>'}</div>`;
+};
+VIEWS.obra.title=()=>'Obra';
+
+/* ===== Empréstimos ===== */
+VIEWS.emprestimos=()=>{
+  const tab=F.et||'andamento';
+  return head('Empréstimos e devoluções','Movimentações confirmadas por senha do profissional e do aluno.',`<button class="btn pri" data-a="retirada">${ic('swap')}Registrar retirada</button><button class="btn" data-a="reservar">Nova reserva</button>${expBtns('emp')}`)+
+  `<div class="tabs">${[['andamento','Em andamento'],['atraso','Em atraso'],['historico','Histórico'],['reservas','Reservas']].map(t=>`<button class="${t[0]===tab?'on':''}" data-a="etab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="fl"><input type="search" placeholder="Buscar por aluno, turma, livro ou código" data-i="filt" data-k="eq" value="${esc(F.eq||'')}" style="min-width:280px"></div><div id="list">${VIEWS.emprestimos.list()}</div>`;
+};
+VIEWS.emprestimos.list=()=>{
+  const tab=F.et||'andamento',q=norm(F.eq);
+  const row=e=>({e,a:getA(e.alunoId),l:getLv(e.livroId),x:getEx(e.exemplarId)});
+  const flt=r=>!q||norm([r.a?.nome,getT(r.a?.turmaId)?.nome,r.l?.titulo,r.l?.autor,r.x?.codigo].join(' ')).includes(q);
+  if(tab==='reservas'){const rs=by(L('reservas').filter(r=>r.ativa),r=>r.data).filter(r=>!q||norm(getA(r.alunoId)?.nome+' '+getLv(r.livroId)?.titulo).includes(q));
+    return rs.length?tbl(['Data','Aluno','Obra','Exemplar',''],rs.map(r=>`<tr><td>${fmt(r.data)}</td><td>${alunoLink(getA(r.alunoId))}</td><td>${esc(livroLabel(getLv(r.livroId)))}</td><td>${esc(getEx(r.exemplarId)?.codigo||'')}</td><td class="tr w"><button class="btn sm" data-a="retirada" data-id="${r.alunoId}" data-code="${esc(getEx(r.exemplarId)?.codigo||'')}">Registrar retirada</button> <button class="btn sm danger" data-a="resCancel" data-id="${r.id}">Cancelar</button></td></tr>`)):empty('Nenhuma reserva ativa');}
+  let ls=L('emprestimos');ls=tab==='historico'?ls:tab==='atraso'?ls.filter(atrasado):ls.filter(e=>!e.devolvidoEm);
+  const rs=by(ls,e=>e.data+e.upd).reverse().map(row).filter(flt);
+  if(!rs.length)return empty(tab==='atraso'?'Nenhum livro em atraso':'Nenhum registro','');
+  return tbl(['Retirada','Aluno','Turma','Livro','Código','Previsto','Devolução',''],rs.slice(0,400).map(({e,a,l,x})=>`<tr><td>${fmt(e.data)}</td><td>${alunoLink(a)}</td><td>${esc(turmaLabel(getT(a?.turmaId)))}</td><td>${esc(l?.titulo||'(removida)')}</td><td>${esc(x?.codigo||'')}</td><td>${fmt(e.prazo)} ${atrasado(e)?'<span class="pill bad">atraso</span>':''}</td><td>${e.devolvidoEm?fmt(e.devolvidoEm):'—'}</td><td class="tr w">${e.devolvidoEm?'':`<button class="btn sm" data-a="renovar" data-id="${e.id}">Renovar</button> <button class="btn sm pri" data-a="devolver" data-id="${e.id}">Devolver</button>`}</td></tr>`));
+};
+VIEWS.emprestimos.title=()=>'Empréstimos';
+const REPRES=()=>({title:'Reservas ativas',sub:['Gerado em '+fmt(today())],headers:['Data','Aluno','Obra','Exemplar'],rows:by(L('reservas').filter(r=>r.ativa),r=>r.data).map(r=>[fmt(r.data),getA(r.alunoId)?.nome||'',getLv(r.livroId)?.titulo||'',getEx(r.exemplarId)?.codigo||'']),file:'Reservas'});
+REP.emp=()=>F.et==='reservas'?REPRES():({title:'Empréstimos — '+({andamento:'em andamento',atraso:'em atraso',historico:'histórico',reservas:'reservas'}[F.et||'andamento']),sub:['Gerado em '+fmt(today())],headers:['Retirada','Aluno','Turma','Livro','Código','Previsto','Devolução','Renovações','Profissional (retirada)','Profissional (devolução)'],
+  rows:by((F.et==='historico'?L('emprestimos'):F.et==='atraso'?L('emprestimos').filter(atrasado):L('emprestimos').filter(e=>!e.devolvidoEm)),e=>e.data).map(e=>[fmt(e.data),getA(e.alunoId)?.nome||'',getT(getA(e.alunoId)?.turmaId)?.nome||'',getLv(e.livroId)?.titulo||'',getEx(e.exemplarId)?.codigo||'',fmt(e.prazo),fmt(e.devolvidoEm),(e.renov||[]).map(fmt).join(', '),getFn(e.funcRetiradaId)?.nome||'',getFn(e.funcDevolucaoId)?.nome||'']),file:'Emprestimos'});
+
+/* ===== Atividades ===== */
+function ativModal(id){
+  const a=id?S.atividades[id]:{data:today()},fs=by(L('funcionarios'),f=>f.nome),ts=by(L('turmas'),t=>t.setor+t.nome),ls=by(L('livros'),l=>l.titulo),cs=by(L('colecoes'),c=>c.nome),tp=distinct('atividades',x=>x.tipo);
+  modal(id?'Editar atividade':'Nova atividade',`<div class="form">${field('Título',`<input type="text" name="titulo" value="${esc(a.titulo||'')}">`,'full')}${field('Tipo de atividade',`<input type="text" name="tipo" list="dlTp" value="${esc(a.tipo||'')}">`)}<datalist id="dlTp">${tp.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${field('Data',`<input type="date" name="data" value="${esc(a.data||today())}">`)}
+  ${field('Setor',`<select name="setor">${opts(SETORES,a.setor||'','Todos os setores')}</select>`)}${field('Turma',`<select name="turmaId"><option value="">Todas / não se aplica</option>${ts.map(t=>`<option value="${t.id}"${t.id===a.turmaId?' selected':''}>${esc(t.setor)} — ${esc(t.nome)}</option>`).join('')}</select>`)}
+  ${field('Responsável',`<select name="respId"><option value="">Não informado</option>${fs.map(f=>`<option value="${f.id}"${f.id===a.respId?' selected':''}>${esc(f.nome)}</option>`).join('')}</select>`)}${field('Coleção vinculada',`<select name="colId"><option value="">Nenhuma</option>${cs.map(c=>`<option value="${c.id}"${c.id===a.colId?' selected':''}>${esc(c.nome)}</option>`).join('')}</select>`)}
+  ${field('Obras utilizadas (segure Ctrl ou Cmd para marcar várias)',`<select name="livroIds" multiple size="6">${ls.map(l=>`<option value="${l.id}"${(a.livroIds||[]).includes(l.id)?' selected':''}>${esc(livroLabel(l))}</option>`).join('')}</select>`,'full')}${field('Descrição e observações',`<textarea name="desc">${esc(a.desc||'')}</textarea>`,'full')}</div>${id?`<div style="margin-top:16px">${axBox('atividade',id)}</div>`:''}`,{wide:1,onOk:m=>{
+    const v=fd(m);if(!v.titulo)throw new Error('Informe o título da atividade.');
+    put('atividades',Object.assign(a,{titulo:v.titulo,tipo:v.tipo,data:v.data,setor:v.setor,turmaId:v.turmaId,respId:v.respId,colId:v.colId,livroIds:v.livroIds,desc:v.desc}));logAct(id?'Atividade editada':'Atividade registrada',v.titulo);saveNow(false);}});
+}
+const ativFilt=()=>{const q=norm(F.tq);return by(L('atividades'),a=>a.data).reverse().filter(a=>(!F.ts||a.setor===F.ts)&&(!F.tt||a.tipo===F.tt)&&(!F.td||a.data>=F.td)&&(!F.ta||a.data<=F.ta)&&(!q||norm(a.titulo+' '+a.desc).includes(q)))};
+REP.ativ=()=>({title:'Registro de atividades',sub:['Gerado em '+fmt(today())],headers:['Data','Título','Tipo','Setor','Turma','Responsável','Obras','Coleção','Descrição'],rows:ativFilt().map(a=>[fmt(a.data),a.titulo,a.tipo||'',a.setor||'',getT(a.turmaId)?.nome||'',getFn(a.respId)?.nome||'',(a.livroIds||[]).map(i=>getLv(i)?.titulo).filter(Boolean).join('; '),S.colecoes[a.colId]?.nome||'',a.desc||'']),file:'Atividades'});
+VIEWS.atividades=()=>head('Atividades','Registro e filtro por critérios: setor, tipo e período.',`<button class="btn pri w" data-a="ativNew">${ic('plus')}Nova atividade</button>${expBtns('ativ')}`)+
+  `<div class="fl"><input type="search" placeholder="Buscar atividade" data-i="filt" data-k="tq" value="${esc(F.tq||'')}"><select data-i="filt" data-k="ts">${opts(SETORES,F.ts||'','Todos os setores')}</select><select data-i="filt" data-k="tt">${opts(distinct('atividades',x=>x.tipo),F.tt||'','Todos os tipos')}</select><label class="f" style="flex-direction:row;align-items:center;gap:6px">De<input type="date" data-i="filt" data-k="td" value="${esc(F.td||'')}"></label><label class="f" style="flex-direction:row;align-items:center;gap:6px">Até<input type="date" data-i="filt" data-k="ta" value="${esc(F.ta||'')}"></label></div><div id="list">${VIEWS.atividades.list()}</div>`;
+VIEWS.atividades.list=()=>{const ls=ativFilt();return ls.length?tbl(['Data','Atividade','Tipo','Setor / turma','Responsável','Obras'],ls.map(a=>`<tr class="lk" data-a="ativEdit" data-id="${a.id}"><td>${fmt(a.data)}</td><td><b>${esc(a.titulo)}</b></td><td>${esc(a.tipo||'')}</td><td>${esc([a.setor,getT(a.turmaId)?.nome].filter(Boolean).join(' · ')||'—')}</td><td>${esc(getFn(a.respId)?.nome||'—')}</td><td>${(a.livroIds||[]).length}</td></tr>`)):empty(L('atividades').length?'Nenhuma atividade neste filtro':'Nenhuma atividade registrada','Use “Nova atividade”.')};
+VIEWS.atividades.title=()=>'Atividades';
+
+/* ===== Coleções ===== */
+const critTxt=c=>{const r=c.crit||{};return[r.genero&&'Gênero: '+r.genero,r.faixa&&'Faixa: '+r.faixa,r.autor&&'Autor: '+r.autor,r.editora&&'Editora: '+r.editora,r.termo&&'Título contém: '+r.termo,(c.livroIds||[]).length&&(c.livroIds.length+' obra(s) escolhida(s)')].filter(Boolean).join(' · ')||'Sem critérios'};
+function colModal(id){
+  const c=id?S.colecoes[id]:{crit:{}},r=c.crit||{},ls=by(L('livros'),l=>l.titulo);
+  modal(id?'Editar coleção':'Nova coleção',`<div class="form">${field('Nome da coleção',`<input type="text" name="nome" value="${esc(c.nome||'')}">`,'full')}${field('Descrição',`<textarea name="desc">${esc(c.desc||'')}</textarea>`,'full')}
+  <p class="full muted sm">Critérios: a coleção reúne as obras que atendem a todos os critérios preenchidos, mais as obras escolhidas manualmente.</p>
+  ${field('Gênero',`<input type="text" name="genero" list="dlGen2" value="${esc(r.genero||'')}"><datalist id="dlGen2">${distinct('livros',l=>l.genero).map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`)}${field('Faixa / setor',`<select name="faixa">${opts(SETORES,r.faixa||'','Qualquer')}</select>`)}${field('Autor contém',`<input type="text" name="autor" value="${esc(r.autor||'')}">`)}${field('Editora contém',`<input type="text" name="editora" value="${esc(r.editora||'')}">`)}${field('Título contém',`<input type="text" name="termo" value="${esc(r.termo||'')}">`,'full')}
+  ${field('Obras escolhidas manualmente',`<select name="livroIds" multiple size="6">${ls.map(l=>`<option value="${l.id}"${(c.livroIds||[]).includes(l.id)?' selected':''}>${esc(livroLabel(l))}</option>`).join('')}</select>`,'full')}</div>${id?`<div style="margin-top:16px">${axBox('colecao',id)}</div>`:''}`,{wide:1,onOk:m=>{
+    const v=fd(m);if(!v.nome)throw new Error('Informe o nome da coleção.');
+    put('colecoes',Object.assign(c,{nome:v.nome,desc:v.desc,crit:{genero:v.genero,faixa:v.faixa,autor:v.autor,editora:v.editora,termo:v.termo},livroIds:v.livroIds}));logAct(id?'Coleção editada':'Coleção criada',v.nome);saveNow(false);}});
+}
+VIEWS.colecoes=()=>{const cs=by(L('colecoes'),c=>c.nome);return head('Coleções','Separação de obras por critérios estabelecidos.',`<button class="btn pri w" data-a="colNew">${ic('plus')}Nova coleção</button>`)+(cs.length?`<div class="grid">${cs.map(c=>`<div class="card" style="cursor:pointer" data-a="go" data-v="colecao" data-id="${c.id}"><h3>${esc(c.nome)}</h3><p class="muted sm" style="margin:4px 0 10px">${esc(critTxt(c))}</p><span class="chip">${colLivros(c).length} obra(s)</span></div>`).join('')}</div>`:empty('Nenhuma coleção criada','Crie coleções por gênero, faixa, autor ou escolhendo obras.'))};
+VIEWS.colecoes.title=()=>'Coleções';
+VIEWS.colecao=()=>{const c=S.colecoes[V.id];if(!c)return empty('Coleção não encontrada');const ls=by(colLivros(c),l=>l.titulo);
+  REP.col=()=>({title:'Coleção — '+c.nome,sub:[critTxt(c)],headers:['Título','Autor','Editora','Gênero','Faixa/setor','Exemplares','Disponíveis'],rows:ls.map(l=>{const d=dispInfo(l);return[l.titulo,l.autor||'',l.editora||'',l.genero||'',l.faixa||'',d.n,d.d]}),file:'Colecao '+c.nome});
+  return head(esc(c.nome),esc(c.desc||critTxt(c)),`<button class="btn" data-a="go" data-v="colecoes">Voltar</button><button class="btn w" data-a="colEdit" data-id="${c.id}">${ic('edit')}Editar</button><button class="btn danger w" data-a="colDel" data-id="${c.id}">Excluir</button>${expBtns('col')}`)+(ls.length?tbl(['Título','Autor','Gênero','Faixa','Disponíveis'],ls.map(l=>{const d=dispInfo(l);return`<tr class="lk" data-a="go" data-v="obra" data-id="${l.id}"><td><b>${esc(l.titulo)}</b></td><td>${esc(l.autor||'')}</td><td>${esc(l.genero||'')}</td><td>${esc(l.faixa||'')}</td><td>${d.d} de ${d.n}</td></tr>`})):empty('Nenhuma obra atende aos critérios'))+`<div class="card" style="margin-top:16px">${axBox('colecao',c.id)}</div>`};
+VIEWS.colecao.title=()=>'Coleção';
+
+/* ===== Ranking ===== */
+VIEWS.ranking=()=>{
+  const tab=F.rk||'emp',fx=F.rkf||'';
+  const tabs=[['emp','Mais utilizadas'],['ind','Mais indicadas'],['doc','Avaliação dos docentes'],['alu','Avaliação dos alunos']];
+  return head('Ranking de obras','Com base nas retiradas, indicações e notas registradas.',expBtns('rank'))+`<div class="tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-a="rtab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="fl"><select data-i="filt" data-k="rkf">${opts(distinct('livros',l=>l.faixa),fx,'Todas as faixas')}</select></div><div id="list">${VIEWS.ranking.list()}</div>`;
+};
+function rankData(){
+  const tab=F.rk||'emp',fx=F.rkf||'',ce=cntEmp(),nm=notasMap();
+  let rows=L('livros').filter(l=>!fx||l.faixa===fx).map(l=>{const n=nm[l.id]||{doc:[],alu:[],ind:0};let v,txt;
+    if(tab==='emp'){v=ce[l.id]||0;txt=v+' retirada(s)'}else if(tab==='ind'){v=n.ind;txt=v+' indicação(ões)'}else{const a=n[tab];v=avg(a)||0;txt=a.length?fn1(avg(a))+' · '+a.length+' avaliação(ões)':''}
+    return{l,v,n:tab==='emp'||tab==='ind'?v:n[tab].length,txt}}).filter(r=>r.n>0);
+  rows.sort((a,b)=>b.v-a.v||b.n-a.n||a.l.titulo.localeCompare(b.l.titulo,'pt'));return rows;
+}
+VIEWS.ranking.list=()=>{const rows=rankData(),tab=F.rk||'emp',max=tab==='doc'||tab==='alu'?5:Math.max(1,...rows.map(r=>r.v));
+  return rows.length?tbl(['#','Obra','Resultado',''],rows.slice(0,100).map((r,i)=>`<tr class="lk" data-a="go" data-v="obra" data-id="${r.l.id}"><td><span class="rk">${i+1}</span></td><td><b>${esc(r.l.titulo)}</b><div class="muted sm">${esc(r.l.autor||'')}</div></td><td>${tab==='doc'||tab==='alu'?stars(r.v)+' ':''}${esc(r.txt)}</td><td style="width:30%"><div class="bar"><i style="width:${Math.round(r.v/max*100)}%"></i></div></td></tr>`)):empty('Ainda não há dados para este ranking','O ranking é calculado a partir de retiradas, indicações e notas registradas.')};
+VIEWS.ranking.title=()=>'Ranking';
+REP.rank=()=>{const t={emp:'Obras mais utilizadas',ind:'Obras mais indicadas',doc:'Melhores avaliações dos docentes',alu:'Melhores avaliações dos alunos'}[F.rk||'emp'];return{title:'Ranking — '+t,sub:['Gerado em '+fmt(today())+(F.rkf?' · '+F.rkf:'')],headers:['Posição','Título','Autor','Gênero','Resultado'],rows:rankData().map((r,i)=>[i+1,r.l.titulo,r.l.autor||'',r.l.genero||'',r.txt]),file:'Ranking '+t}};
+
+/* ===== Relatórios de acompanhamento ===== */
+const monthStart=()=>today().slice(0,8)+'01';
+function relData(){
+  const tab=F.rt||'leitura',de=F.rde||monthStart(),ate=F.rate||today(),tid=F.rtur||'';
+  const als=by(L('alunos').filter(a=>!tid||a.turmaId===tid),a=>a.nome),per=`Período: ${fmt(de)} a ${fmt(ate)}`,ts=tid?getT(tid)?.nome:'Todas as turmas';
+  if(tab==='leitura'){return{title:'Leitura por aluno',sub:[ts,per],headers:['Aluno','Turma','Livros retirados','Devolvidos','Média das notas','Em atraso agora'],rows:als.map(a=>{const ls=loansAl(a,de,ate),st=alunoStats(ls);return[a.nome,getT(a.turmaId)?.nome||'',st.ret,st.dev,fn1(st.media),alunoStatus(a).ls.filter(atrasado).length]}).sort((x,y)=>y[2]-x[2])}}
+  if(tab==='sem'){return{title:'Alunos sem retirada no período',sub:[ts,per],headers:['Aluno','Turma','Nº Leitor','Última retirada'],rows:als.filter(a=>!loansAl(a,de,ate).length).map(a=>{const u=loansAl(a).slice(-1)[0];return[a.nome,getT(a.turmaId)?.nome||'',a.nLeitor||'',u?fmt(u.data):'nunca']})}}
+  if(tab==='titulos'){const m={};L('emprestimos').filter(e=>e.data>=de&&e.data<=ate&&(!tid||getA(e.alunoId)?.turmaId===tid)).forEach(e=>{m[e.livroId]=(m[e.livroId]||0)+1});return{title:'Títulos mais procurados',sub:[ts,per],headers:['Título','Autor','Gênero','Retiradas'],rows:Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([id,n])=>{const l=getLv(id);return[l?.titulo||'(removida)',l?.autor||'',l?.genero||'',n]})}}
+  return{title:'Pendências de devolução',sub:[ts,'Situação em '+fmt(today())],headers:['Aluno','Turma','Professor(a)','Livro','Previsto','Dias de atraso'],rows:by(ativos().filter(e=>atrasado(e)&&(!tid||getA(e.alunoId)?.turmaId===tid)),e=>e.prazo).map(e=>{const a=getA(e.alunoId),t=getT(a?.turmaId);return[a?.nome||'',t?.nome||'',t?.professor||'',getLv(e.livroId)?.titulo||'',fmt(e.prazo),diffDays(today(),e.prazo)]})}
+}
+REP.rel=()=>Object.assign(relData(),{file:'Relatorio '+relData().title});
+VIEWS.relatorios=()=>{const tab=F.rt||'leitura';
+  return head('Relatórios de acompanhamento','Para reuniões pedagógicas e conversas com professores e famílias.',expBtns('rel'))+`<div class="tabs">${[['leitura','Leitura por aluno'],['sem','Sem retirada'],['titulos','Títulos mais procurados'],['pend','Pendências']].map(t=>`<button class="${t[0]===tab?'on':''}" data-a="rptab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="fl"><select data-i="filt" data-k="rtur"><option value="">Todas as turmas</option>${by(L('turmas'),t=>t.setor+t.nome).map(t=>`<option value="${t.id}"${t.id===F.rtur?' selected':''}>${esc(t.nome)}</option>`).join('')}</select><label class="f" style="flex-direction:row;align-items:center;gap:6px">De<input type="date" data-i="filt" data-k="rde" value="${esc(F.rde||monthStart())}"></label><label class="f" style="flex-direction:row;align-items:center;gap:6px">Até<input type="date" data-i="filt" data-k="rate" value="${esc(F.rate||today())}"></label></div><div id="list">${VIEWS.relatorios.list()}</div>`};
+VIEWS.relatorios.list=()=>{const r=relData();return `<p class="muted sm" style="margin-bottom:8px">${esc(r.sub.join(' · '))}</p>`+(r.rows.length?tbl(r.headers,r.rows.slice(0,500).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`)):empty('Sem registros para este filtro'))};
+VIEWS.relatorios.title=()=>'Relatórios';
+
+/* ===== Funcionários ===== */
+function funcModal(id){
+  const f=id?getFn(id):{};
+  modal(id?'Editar funcionário':'Novo funcionário',`<div class="form">${field('Nome completo',`<input type="text" name="nome" value="${esc(f.nome||'')}">`,'full')}${field('Cargo / função',`<input type="text" name="cargo" value="${esc(f.cargo||'')}">`)}${field('Contato',`<input type="text" name="contato" value="${esc(f.contato||'')}">`)}${id?'':`${field('Senha (para confirmar movimentações)','<input type="password" name="p1" autocomplete="new-password">')}${field('Repetir senha','<input type="password" name="p2" autocomplete="new-password">')}`}</div>${id?`<div style="margin-top:16px">${axBox('funcionario',id)}</div>`:''}`,{onOk:async m=>{
+    const v=fd(m);if(!v.nome)throw new Error('Informe o nome.');
+    if(!id&&(v.p1||v.p2)){if(v.p1.length<4)throw new Error('A senha precisa ter pelo menos 4 caracteres.');if(v.p1!==v.p2)throw new Error('As senhas não conferem.');await setPw(f,v.p1)}
+    put('funcionarios',Object.assign(f,{nome:v.nome,cargo:v.cargo,contato:v.contato}));logAct(id?'Funcionário editado':'Funcionário cadastrado',v.nome);saveNow(false);}});
+}
+REP.func=()=>({title:'Funcionários',sub:['Gerado em '+fmt(today())],headers:['Nome','Cargo / função','Contato'],rows:by(L('funcionarios'),f=>f.nome).map(f=>[f.nome,f.cargo||'',f.contato||'']),file:'Funcionarios'});
+VIEWS.funcionarios=()=>{const fs=by(L('funcionarios'),f=>f.nome);return head('Funcionários','Profissionais que registram retiradas e devoluções.',`<button class="btn pri w" data-a="funcNew">${ic('plus')}Novo funcionário</button><button class="btn w" data-a="impGo" data-b="funcionarios">Importar planilha</button>${expBtns('func')}`)+(fs.length?tbl(['Nome','Cargo / função','Contato','Senha',''],fs.map(f=>`<tr><td><b>${esc(f.nome)}</b></td><td>${esc(f.cargo||'')}</td><td>${esc(f.contato||'')}</td><td>${f.pw?'<span class="pill ok">Definida</span>':'<span class="pill warn">Não definida</span>'}</td><td class="tr w"><button class="btn sm" data-a="funcEdit" data-id="${f.id}">Editar</button> <button class="btn sm" data-a="senha" data-t="func" data-id="${f.id}">${f.pw?'Redefinir':'Definir'} senha</button> <button class="btn sm danger" data-a="funcDel" data-id="${f.id}">Excluir</button></td></tr>`)):empty('Nenhum funcionário cadastrado','Cadastre quem fará os registros. Cada um usa uma senha pessoal para confirmar.'))};
+VIEWS.funcionarios.title=()=>'Funcionários';
+
+/* ===== Arquivos e importação ===== */
+const IMPF={alunos:{lab:'Alunos',cols:[['nome','Nome do aluno',['nome','aluno','nome do aluno','nome completo']],['turma','Turma',['turma','sala','serie','classe']],['nLeitor','Nº Leitor',['n leitor','numero leitor','leitor','n do leitor','numero do leitor','matricula']],['contato','Contato dos responsáveis',['contato','contato dos responsaveis','responsavel','responsaveis','telefone']]]},
+ livros:{lab:'Obras do acervo',cols:[['titulo','Título',['titulo','nome do livro','livro','obra']],['autor','Autor',['autor','autora']],['editora','Editora',['editora']],['genero','Gênero',['genero']],['faixa','Faixa/setor',['faixa','setor','faixa etaria','faixa etaria setor','publico']],['codigo','Código do exemplar',['codigo','codigo do exemplar','n livro','numero do livro','tombo','n no acervo','numero no acervo','n do acervo','numero do acervo','n acervo','no acervo']]]},
+ funcionarios:{lab:'Funcionários',cols:[['nome','Nome',['nome','funcionario','nome completo']],['cargo','Cargo / função',['cargo','funcao']],['contato','Contato',['contato','telefone','email']]]}};
+let IMP=null;
+VIEWS.arquivos=()=>{
+  const tab=F.at||'arquivos';
+  const tabs=`<div class="tabs"><button class="${tab==='arquivos'?'on':''}" data-a="atab" data-v="arquivos">Arquivos anexados</button><button class="${tab==='importar'?'on':''}" data-a="atab" data-v="importar">Importar planilha</button></div>`;
+  if(tab==='importar'){const b=F.ib||'alunos';return head('Importar planilha','Suba uma planilha (Excel ou CSV) para cadastrar vários registros de uma vez.')+tabs+`<div class="card"><div class="form"><label class="f">Base de destino<select id="impBase" data-c="impBase">${opts(Object.entries(IMPF).map(([k,v])=>[k,v.lab]),b)}</select></label><div class="f">Colunas reconhecidas<div class="muted" style="font-weight:400">${IMPF[b].cols.map(c=>esc(c[1])).join(' · ')}</div></div></div><div class="row" style="margin-top:14px"><button class="btn" data-a="impModelo">${ic('dl')}Baixar modelo de planilha</button><button class="btn pri" data-a="impPick">${ic('clip')}Escolher planilha</button></div><div id="impPrev" style="margin-top:16px"></div></div>`}
+  const ls=by(L('anexos'),a=>a.data+a.upd).reverse();
+  return head('Arquivos anexados','Tudo o que foi anexado a alunos, obras, turmas, atividades, coleções e funcionários.',`<button class="btn w" data-a="axAdd" data-t="geral" data-i="geral">${ic('clip')}Anexar arquivo geral</button>`)+tabs+(ls.length?tbl(['Arquivo','Vinculado a','Data','Por',''],ls.map(a=>`<tr><td>${esc(a.nome)}</td><td><span class="chip">${esc(REFN[a.t]||'Geral')}</span>${esc(a.t==='geral'?'':refLabel(a.t,a.i))}</td><td>${fmt(a.data)}</td><td>${esc(a.por||'')}</td><td class="tr"><button class="btn sm" data-a="axOpen" data-id="${a.id}">Abrir</button> <button class="btn sm" data-a="axDl" data-id="${a.id}">Baixar</button> <button class="btn sm danger w" data-a="axDel" data-id="${a.id}">Remover</button></td></tr>`)):empty('Nenhum arquivo anexado','Anexe fotos, PDFs e planilhas nas páginas de alunos, obras, turmas, atividades e outras.'));
+};
+VIEWS.arquivos.title=()=>'Arquivos e importação';
+function impParse(wb,def){
+  let best=null;
+  wb.SheetNames.forEach(sn=>{
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false});
+    for(let r=0;r<Math.min(rows.length,25);r++){
+      const hs=(rows[r]||[]).map(h=>String(h==null?'':h)),map={},used=new Set();let score=0;
+      def.cols.forEach(c=>{const k=hs.findIndex((h,x)=>!used.has(x)&&h&&c[2].map(norm).includes(norm(h)));if(k>=0){map[c[0]]=k;used.add(k);score+=1}});
+      def.cols.forEach(c=>{if(map[c[0]]!==undefined)return;const k=hs.findIndex((h,x)=>!used.has(x)&&h&&h.length<=40&&c[2].some(a=>{const n=norm(h),y=norm(a);return y.length>=5&&n.includes(y)}));if(k>=0){map[c[0]]=k;used.add(k);score+=.5}});
+      if(map[def.cols[0][0]]!==undefined&&(!best||score>best.score))best={score,map,rows:rows.slice(r+1)};
+    }
+  });
+  return best;
+}
+async function impLoad(f){
+  const b=$('#impBase').value,def=IMPF[b],prev=$('#impPrev');if(!prev)return;
+  prev.innerHTML='<p class="muted">Lendo a planilha…</p>';
+  if(!await libReady('XLSX')){prev.innerHTML='<div class="empty"><b>Leitor de planilhas indisponível</b>Verifique a conexão com a internet e tente de novo.</div>';return}
+  let wb;try{wb=/\.(csv|txt)$/i.test(f.name)?XLSX.read(await f.text(),{type:'string'}):XLSX.read(await f.arrayBuffer())}catch(e){prev.innerHTML='<div class="empty"><b>Não foi possível ler este arquivo</b>Use uma planilha Excel (.xlsx ou .xls) ou CSV.</div>';return}
+  const r=impParse(wb,def);
+  if(!r){let hs=[];try{const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});hs=(rows.find(x=>x.some(c=>String(c).trim()))||[]).map(c=>String(c).trim()).filter(Boolean)}catch(e){}
+    prev.innerHTML=`<div class="empty"><b>Coluna “${esc(def.cols[0][1])}” não encontrada</b>Confira se a base de destino está correta e se a planilha tem uma linha de títulos com essa coluna.${hs.length?`<br><br>Colunas lidas na planilha: ${hs.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}`:''}</div>`;IMP=null;return}
+  const pk=def.cols[0][0],rows=r.rows.map(row=>{const o={};Object.keys(r.map).forEach(k=>{o[k]=String(row[r.map[k]]==null?'':row[r.map[k]]).trim()});return o}).filter(o=>o[pk]);
+  const found=Object.keys(r.map);IMP={b,rows,file:f};
+  prev.innerHTML=!rows.length?`<div class="empty"><b>Nenhuma linha com dados</b>A coluna “${esc(def.cols[0][1])}” foi encontrada, mas está vazia.</div>`:
+   `<p><b>${rows.length}</b> linha(s) encontrada(s). Colunas reconhecidas: ${found.map(k=>`<span class="chip">${esc(def.cols.find(c=>c[0]===k)[1])}</span>`).join('')}</p>${tbl(def.cols.filter(c=>found.includes(c[0])).map(c=>esc(c[1])),rows.slice(0,8).map(x=>`<tr>${def.cols.filter(c=>found.includes(c[0])).map(c=>`<td>${esc(x[c[0]]||'')}</td>`).join('')}</tr>`))}<p class="muted sm" style="margin:6px 0 12px">Prévia das primeiras linhas.</p><button class="btn pri" data-a="impRun">Importar ${rows.length} registro(s)</button>`;
+}
+function impRun(){
+  if(!IMP)return;const {b,rows,file}=IMP;let ok=0,dup=0,semTurma=0,ex=0;
+  batching=true;try{
+  if(b==='alunos'){const tm={};L('turmas').forEach(t=>{tm[norm(t.nome)]=t.id});const have=new Set(L('alunos').map(a=>norm(a.nome)+'|'+a.turmaId));
+    rows.forEach(r=>{const tid=tm[norm(r.turma)]||'';if(r.turma&&!tid)semTurma++;const k=norm(r.nome)+'|'+tid;if(have.has(k)){dup++;return}have.add(k);put('alunos',{nome:r.nome,turmaId:tid,nLeitor:r.nLeitor||'',contato:r.contato||'',generos:[]});ok++})}
+  else if(b==='livros'){const codes=new Set(L('exemplares').map(e=>norm(e.codigo)));
+    const fx=s=>{const n=norm(s);if(!n)return'';if(n.includes('infantil'))return SETORES[0];if(/(^| )(ii|2)( |$)/.test(n)||n.includes('fundamental ii'))return SETORES[2];if(/(^| )(i|1)( |$)/.test(n)||n.includes('fundamental i'))return SETORES[1];return s};
+    const keyOf=(t,a)=>norm(t)+'|'+norm(a),obras={};L('livros').forEach(l=>{obras[keyOf(l.titulo,l.autor)]=l});
+    rows.forEach(r=>{const k=keyOf(r.titulo,r.autor);let o=obras[k];if(!o){o=put('livros',{titulo:r.titulo,autor:r.autor||'',editora:r.editora||'',genero:r.genero||'',faixa:fx(r.faixa)});obras[k]=o;ok++}
+      if(r.codigo){if(codes.has(norm(r.codigo)))dup++;else{codes.add(norm(r.codigo));put('exemplares',{livroId:o.id,codigo:r.codigo,status:'disponivel'});ex++}}})}
+  else{const have=new Set(L('funcionarios').map(f=>norm(f.nome)));rows.forEach(r=>{if(have.has(norm(r.nome))){dup++;return}have.add(norm(r.nome));put('funcionarios',{nome:r.nome,cargo:r.cargo||'',contato:r.contato||''});ok++})}
+  }finally{batching=false;lsSave();updStatus()}
+  (async()=>{try{if(!await libReady('XLSX',5000))return;const wb=/\.(csv|txt)$/i.test(file.name)?XLSX.read(await file.text(),{type:'string'}):XLSX.read(await file.arrayBuffer());const csv=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);const blob=new Blob([csv],{type:'text/csv'});const rec={t:'importacao',i:'importacao',nome:file.name.replace(/\.[^.]+$/,'')+'.csv',tipo:'text/csv',tam:blob.size,data:today(),por:ME.quem};let up=false;if(ASSETS){try{const r=await ASSETS.upload(blob);rec.assetId=r.id;up=true}catch(e){}}if(!up){if(blob.size>350000)return;rec.dataUrl=await blob2url(blob)}put('anexos',rec);saveNow(false)}catch(e){}})();
+  logAct('Importação de planilha',`${IMPF[b].lab}: ${ok} importado(s), ${dup} repetido(s)`);saveNow(false);IMP=null;
+  $('#impPrev').innerHTML=`<div class="card" style="background:var(--mist)"><b>Importação concluída.</b><br>${ok} ${b==='livros'?'obra(s) nova(s)':'registro(s) importado(s)'}${ex?`, ${ex} exemplar(es) criado(s)`:''}${dup?`, ${dup} ignorado(s) por já existirem`:''}${semTurma?`, ${semTurma} aluno(s) sem turma correspondente (ficaram sem turma)`:''}. Uma cópia da planilha foi guardada em Arquivos anexados.</div>`;
+}
+async function impModelo(){if(!await needLibA('XLSX'))return;const b=$('#impBase').value,ws=XLSX.utils.aoa_to_sheet([IMPF[b].cols.map(c=>c[1])]);ws['!cols']=IMPF[b].cols.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Modelo');saveFile('Modelo '+safeName(IMPF[b].lab)+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:XMIME}))}
+
+/* ===== Auditoria e configurações ===== */
+REP.log=()=>({title:'Registro de auditoria',sub:['Gerado em '+fmt(today())],headers:['Data e hora','Quem','Ação','Detalhe'],rows:by(L('log'),l=>l.ts).reverse().map(l=>[fmtDT(l.ts),l.quem,l.acao,l.det]),file:'Auditoria'});
+VIEWS.auditoria=()=>head('Registro de auditoria','Cada ação importante registra quem a realizou (Biblioteca ou Direção) e o horário.',expBtns('log'))+`<div class="fl"><input type="search" placeholder="Buscar no registro" data-i="filt" data-k="lq" value="${esc(F.lq||'')}"></div><div id="list">${VIEWS.auditoria.list()}</div>`;
+VIEWS.auditoria.list=()=>{const q=norm(F.lq),ls=by(L('log'),l=>l.ts).reverse().filter(l=>!q||norm(l.quem+' '+l.acao+' '+l.det).includes(q));return ls.length?tbl(['Data e hora','Quem','Ação','Detalhe'],ls.slice(0,300).map(l=>`<tr><td style="white-space:nowrap">${fmtDT(l.ts)}</td><td>${esc(l.quem)}</td><td>${esc(l.acao)}</td><td>${esc(l.det)}</td></tr>`)):empty('Nenhum registro')};
+VIEWS.auditoria.title=()=>'Auditoria';
+VIEWS.config=()=>{const c=cfg();return head('Configurações')+`<div class="stack" id="cfgBox" style="max-width:720px"><div class="card"><h3>Geral</h3><div class="form" style="margin-top:12px">${field('Nome da escola ou biblioteca',`<input type="text" name="escola" value="${esc(c.escola||'')}">`,'full')}${field('Prazo padrão de devolução (dias)',`<input type="number" name="prazo" min="1" max="90" value="${esc(c.prazo||7)}">`)}${field('Meta de livros por semestre (medalha, Fund. I)',`<input type="number" name="meta" min="0" max="100" value="${esc(c.meta||'')}" placeholder="vazio = sem medalhas">`)}</div><p class="muted sm" style="margin-top:10px">O prazo padrão apenas pré-preenche a data de devolução e pode ser alterado a cada retirada.</p><div style="margin-top:12px"><button class="btn pri" data-a="cfgSave">Salvar configurações</button></div></div>
+ <div class="card"><h3>Senhas de acesso</h3><div class="form" style="margin-top:12px">${field('Senha geral atual','<input type="password" name="a0" autocomplete="current-password">')}${field('Nova senha geral','<input type="password" name="a1" autocomplete="new-password">')}${field('Senha da consulta pedagógica (opcional)','<input type="password" name="c1" autocomplete="new-password">')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="pwSave">Atualizar senhas</button>${c.consultaPw?'<button class="btn" data-a="pwCons0">Remover senha da consulta</button>':''}</div><p class="muted sm" style="margin-top:8px">A senha da consulta atual é substituída ao preencher o campo. As senhas são guardadas de forma protegida.</p></div>
+ <div class="card"><h3>Salvamento</h3><p class="muted">O app salva sozinho a cada 20 segundos e ao sair da tela. Use “Salvar alterações” no topo ou Ctrl+S a qualquer momento. ${DBH?'Os dados ficam salvos na nuvem e aparecem em todos os computadores.':'Neste momento os dados ficam guardados apenas neste navegador.'}</p></div></div>`};
+VIEWS.config.title=()=>'Configurações';
+/* ===== Ações e inicialização ===== */
+function addDel(label,fn){const mf=$('.mback .mf');if(!mf)return;const b=document.createElement('button');b.className='btn danger';b.style.marginRight='auto';b.textContent=label;b.onclick=fn;mf.prepend(b)}
+const A={
+  go(d){go(d.v,d.id,d.tab)},closeModal(){closeModal()},save(){saveNow(true)},
+  star(d,el){const w=el.closest('.stars'),v=+d.v;w.querySelector('input').value=v;$$('button',w).forEach((b,i)=>b.classList.toggle('on',i<v))},
+  photo(d,el){pickPhoto(d.n,el.closest('.modal'))},
+  axAdd(d){addAnexo(d.t,d.i)},axOpen(d){openAnexo(d.id)},
+  async axDl(d){const a=S.anexos[d.id];if(!a)return;let u='';try{await saveFile(a.nome,await anexBlob(a))}catch(e){try{u=await anexUrl(a)}catch(_){}if(u)modal(a.nome,`<p>Não foi possível baixar direto. Abra o arquivo pelo link e salve pelo navegador.</p><p style="margin-top:12px"><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Abrir arquivo</a></p>`,{foot:false});else toast('Não foi possível baixar este arquivo.','bad')}},
+  axDel(d){const a=S.anexos[d.id];if(!a)return;confirmBox(`Remover o arquivo <b>${esc(a.nome)}</b>?`,async()=>{if(a.assetId&&ASSETS){try{await ASSETS.delete(a.assetId)}catch(e){}}del('anexos',a.id);logAct('Arquivo removido',a.nome);saveNow(false);refreshAx();if(V.view==='arquivos')render()},'Remover')},
+  exp(d){const s=REP[d.k]();exportTable(s,d.f)},
+  setor(d){F.setor=d.v;render()},
+  turmaNew(){turmaModal(null,F.setor)},
+  turmaEdit(d){turmaModal(d.id);addDel('Excluir turma',()=>{if(L('alunos').some(a=>a.turmaId===d.id))return toast('Mova ou exclua os alunos desta turma antes de excluí-la.','bad');confirmBox('Excluir esta turma?',()=>{logAct('Turma excluída',getT(d.id).nome);del('turmas',d.id);saveNow(false);V={view:'turmas'}})})},
+  alunoNew(d){alunoModal(null,d.id)},
+  alunoEdit(d){alunoModal(d.id);addDel('Excluir aluno',()=>{if(L('emprestimos').some(e=>e.alunoId===d.id))return toast('Este aluno tem empréstimos registrados. Para preservar o histórico, ele não pode ser excluído.','bad');confirmBox('Excluir este aluno e seus arquivos anexados?',()=>{const a=getA(d.id);L('anexos').filter(x=>x.t==='aluno'&&x.i===d.id).forEach(x=>del('anexos',x.id));logAct('Aluno excluído',a.nome);del('alunos',d.id);saveNow(false);V={view:'turma',id:a.turmaId}})})},
+  dia(d){go('dia',d.id)},lote(d){openLote(d.id)},
+  pend(d){const tx=pendTexto(d.id),t=getT(d.id);REP.pend=()=>({title:'Pendências — '+t.nome,sub:[(t.professor?'Professor(a): '+t.professor+' · ':'')+'Situação em '+fmt(today())],headers:['Aluno','Livro','Previsto','Dias de atraso'],rows:by(ativos().filter(e=>getA(e.alunoId)?.turmaId===d.id&&atrasado(e)),e=>getA(e.alunoId)?.nome).map(e=>[getA(e.alunoId).nome,getLv(e.livroId)?.titulo||'',fmt(e.prazo),diffDays(today(),e.prazo)]),file:'Pendencias '+t.nome});
+    modal('Pendências — '+t.nome,`<p class="muted" style="margin-bottom:10px">Lista pronta para enviar à professora regente antes do dia de troca de livros.</p><div class="pre" id="pendTx">${esc(tx)}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="copyPend">Copiar texto</button>${expBtns('pend')}</div>`,{foot:false})},
+  copyPend(){const t=$('#pendTx');navigator.clipboard.writeText(t.textContent).then(()=>toast('Texto copiado.')).catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecione e copie o texto (Ctrl+C).')})},
+  retirada(d){openRetirada({alunoId:d.id,codigo:d.code})},devolver(d){openDevolucao(d.id)},renovar(d){openRenovar(d.id)},reservar(d){openReserva({alunoId:d.id})},
+  senha(d){senhaModal(d.t==='aluno'?'aluno':'func',d.id)},
+  ficha(d){exportFicha(d.id,d.f)},repAluno(d){exportTable(repAluno(getA(d.id),$('#rpDe').value,$('#rpAte').value),d.f)},
+  diaScan(){const code=$('#diaCode').value.trim();if(!code)return;const ex=L('exemplares').find(e=>norm(e.codigo)===norm(code));if(!ex)return toast('Código não encontrado no acervo.','bad');
+    const st=exStatus(ex);if(st.k==='emprestado'){$('#diaCode').value='';return openDevolucao(st.l.id)}if(st.k==='manutencao')return toast('Exemplar em manutenção ou extraviado.','bad');
+    const al=$('#diaAluno');if(!al||!al.value)return toast('Escolha o aluno.','bad');$('#diaCode').value='';openRetirada({alunoId:al.value,codigo:ex.codigo})},
+  obraNew(){obraModal()},obraEdit(d){obraModal(d.id)},
+  obraDel(d){const l=getLv(d.id);if(L('emprestimos').some(e=>e.livroId===d.id))return toast('Esta obra tem retiradas registradas. Para preservar o histórico, ela não pode ser excluída.','bad');
+    confirmBox(`Excluir <b>${esc(l.titulo)}</b>, seus exemplares, comentários e arquivos?`,()=>{exsOf(d.id).forEach(e=>del('exemplares',e.id));L('comentarios').filter(c=>c.livroId===d.id).forEach(c=>del('comentarios',c.id));L('anexos').filter(x=>x.t==='livro'&&x.i===d.id).forEach(x=>del('anexos',x.id));logAct('Obra excluída',l.titulo);del('livros',d.id);saveNow(false);V={view:'acervo'}})},
+  exNew(d){exModal(null,d.id)},exEdit(d){exModal(d.id)},
+  exDel(d){const x=getEx(d.id);if(L('emprestimos').some(e=>e.exemplarId===d.id))return toast('Este exemplar tem empréstimos registrados e não pode ser removido.','bad');confirmBox(`Remover o exemplar <b>${esc(x.codigo)}</b>?`,()=>{logAct('Exemplar removido',x.codigo);del('exemplares',d.id);saveNow(false)},'Remover')},
+  comAdd(){const v=fd($('#comForm'));if(!v.autor)return toast('Informe quem está comentando.','bad');if(!v.texto&&!v.nota)return toast('Escreva um texto ou dê uma nota.','bad');
+    put('comentarios',{livroId:V.id,autor:v.autor,papel:v.papel,tipo:v.tipo,para:v.para,nota:+v.nota||0,texto:v.texto,data:today()});logAct('Comentário em obra',livroLabel(getLv(V.id)));saveNow(false);toast('Publicado.');render()},
+  comDel(d){del('comentarios',d.id);saveNow(false);render()},
+  etab(d){F.et=d.v;render()},rtab(d){F.rk=d.v;render()},rptab(d){F.rt=d.v;render()},atab(d){F.at=d.v;render()},
+  resCancel(d){const r=S.reservas[d.id];if(!r)return;const x=getEx(r.exemplarId);if(x&&x.status==='reservado'){x.status='disponivel';delete x.reservaAlunoId;put('exemplares',x)}reservaFecha(r.exemplarId,false);logAct('Reserva cancelada',livroLabel(getLv(r.livroId)));saveNow(false)},
+  ativNew(){ativModal()},ativEdit(d){ativModal(d.id);addDel('Excluir atividade',()=>confirmBox('Excluir esta atividade e seus arquivos?',()=>{L('anexos').filter(x=>x.t==='atividade'&&x.i===d.id).forEach(x=>del('anexos',x.id));logAct('Atividade excluída',S.atividades[d.id].titulo);del('atividades',d.id);saveNow(false)}))},
+  colNew(){colModal()},colEdit(d){colModal(d.id)},
+  colDel(d){confirmBox('Excluir esta coleção? As obras não são afetadas.',()=>{logAct('Coleção excluída',S.colecoes[d.id].nome);del('colecoes',d.id);saveNow(false);V={view:'colecoes'}})},
+  funcNew(){funcModal()},funcEdit(d){funcModal(d.id)},
+  funcDel(d){confirmBox(`Excluir <b>${esc(getFn(d.id).nome)}</b>? Os registros antigos continuam, sem o nome do profissional.`,()=>{logAct('Funcionário excluído',getFn(d.id).nome);del('funcionarios',d.id);saveNow(false)})},
+  impGo(d){F.at='importar';F.ib=d.b;go('arquivos')},impPick(){pickFile(XLS_ACCEPT,impLoad)},impRun(){impRun()},impModelo(){impModelo()},
+  cfgSave(){const v=fd($('#cfgBox'));setCfg({escola:v.escola,prazo:Math.max(1,Math.min(90,+v.prazo||7)),meta:+v.meta||''});logAct('Configurações alteradas','');saveNow(false);toast('Configurações salvas.');render()},
+  async pwSave(){const v=fd($('#cfgBox'));if(!v.a1&&!v.c1)return toast('Preencha a nova senha geral ou a senha da consulta.','bad');const c=cfg(),p={};
+    if(v.a1){if(!await chkPw({pw:c.adminPw,salt:c.adminSalt},v.a0))return toast('A senha geral atual está incorreta.','bad');if(v.a1.length<4)return toast('A nova senha precisa ter pelo menos 4 caracteres.','bad');const o={};await setPw(o,v.a1);p.adminPw=o.pw;p.adminSalt=o.salt}
+    if(v.c1){if(v.c1.length<4)return toast('A senha da consulta precisa ter pelo menos 4 caracteres.','bad');const o={};await setPw(o,v.c1);p.consultaPw=o.pw;p.consultaSalt=o.salt}
+    setCfg(p);logAct('Senhas de acesso alteradas','');saveNow(false);toast('Senhas atualizadas.');render()},
+  pwCons0(){setCfg({consultaPw:'',consultaSalt:''});saveNow(false);toast('Senha da consulta removida.');render()},
+  sbOut(){sbOut()},logout(){logout()},loginAdmin(){loginAdmin()},loginConsulta(){loginConsulta()},loginBalcao(){loginBalcao()},exitBalcao(){exitBalcao()}
+};
+const I={
+  cfToggle(el){cfToggle(el.closest('.modal'))},exInfo(el){exInfo(el)},
+  filt(el){F[el.dataset.k]=el.value;const l=$('#list');if(l&&VIEWS[V.view].list)l.innerHTML=VIEWS[V.view].list()},
+  loteInfo(el){const ex=L('exemplares').find(e=>norm(e.codigo)===norm(el.value)),c=$(`[data-lt="${el.dataset.lote}"]`);if(c)c.textContent=ex?livroLabel(getLv(ex.livroId))+' · '+EXS[exStatus(ex).k][0]:(el.value?'Código não encontrado':'')}
+};
+const C={rp(el){F.rpDe=$('#rpDe').value;F.rpAte=$('#rpAte').value;render()},impBase(el){F.ib=el.value;render()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.tagName==='A')e.preventDefault();const f=A[t.dataset.a];if(f){f(t.dataset,t)}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.i;if(k&&I[k])I[k](e.target)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.c;if(k&&C[k])C[k](e.target)});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(ME&&ME.perfil!=='balcao')saveNow(true)}
+  if(e.key==='Enter'&&e.target.id==='diaCode'){e.preventDefault();A.diaScan()}
+  if(e.key==='Enter'&&e.target.closest&&e.target.closest('#login')&&e.target.type==='password'){const b=e.target.closest('.lg-c').querySelector('button[data-a]');if(b&&!b.disabled)b.click()}
+  if(e.key==='Escape'&&$('.mback'))closeModal();
+});
+boot();
+</script>
+
+</body></html>
