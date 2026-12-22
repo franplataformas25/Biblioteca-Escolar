@@ -45,13 +45,21 @@
     box-sizing: border-box !important;
   }
 
-  aside.menu-mobile-aberto button, nav.menu-mobile-aberto button {
+   aside.menu-mobile-aberto button, nav.menu-mobile-aberto button {
+    display: flex !important;
     flex-direction: row !important;
+    align-items: center !important;
     justify-content: flex-start !important;
+    gap: 10px !important;
     text-align: left !important;
     margin-bottom: 6px !important;
     padding: 11px 14px !important;
   }
+  aside.menu-mobile-aberto button *, nav.menu-mobile-aberto button * {
+    width: auto !important;
+    max-width: none !important;
+  }
+
   #btnMenuMobileApp {
     display: flex !important;
   }
