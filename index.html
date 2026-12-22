@@ -3,25 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
-<script>
-(function() {
-  const baseUrl = location.href.substring(0, location.href.lastIndexOf('/') + 1);
-  const manifest = {
-    name: "Biblioteca Escolar",
-    short_name: "Biblioteca",
-    start_url: location.href,
-    display: "standalone",
-    background_color: "#2b7de9",
-    theme_color: "#1e3a8a",
-    icons: [{ src: baseUrl + "icone.png", sizes: "512x512", type: "image/png" }]
-  };
-  const link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
-  document.head.appendChild(link);
-})();
-</script>
-
+<link rel="manifest" href="manifest.json">
 </head><body>
 <title>Biblioteca Escolar</title>
 <meta name="claude:search" content="Aplicativo de gestão de biblioteca escolar: cadastro de turmas, alunos e funcionários, acervo de obras com exemplares, empréstimos e devoluções confirmados por senha, opinião do aluno na devolução, atividades, coleções, ranking de obras, relatórios exportáveis em Excel e PDF e anexos de arquivos. Visual em tons de azul.">
