@@ -10,6 +10,10 @@
     max-width: 100vw !important;
     overflow-x: hidden !important;
   }
+  :root { color-scheme: light only !important; }
+  body, #app, main, section { background: #EDF2F9 !important; color: #0B1F3A !important; }
+  .card, [class*="card"], [class*="box"], [class*="panel"] { background: #FFFFFF !important; color: #0B1F3A !important; border-color: #D6E1EF !important; }
+  aside, nav, header { background: #5BA3ED !important; color: #0B1F3A !important; }
   main, section, #app, .container {
     max-width: 100vw !important;
     box-sizing: border-box !important;
@@ -31,12 +35,16 @@
     overflow-y: auto !important;
     padding: 58px 14px 70px 14px !important;
     box-shadow: 4px 0 24px rgba(0,0,0,0.45) !important;
+  }  aside.menu-mobile-aberto nav, aside.menu-mobile-aberto div {
+    display: flex !important;
+    flex-direction: column !important;
   }
   aside.menu-mobile-aberto *, nav.menu-mobile-aberto * {
     flex-direction: column !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
+
   aside.menu-mobile-aberto button, nav.menu-mobile-aberto button {
     flex-direction: row !important;
     justify-content: flex-start !important;
